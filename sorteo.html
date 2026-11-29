@@ -65,7 +65,7 @@ textarea{width:100%;height:150px;margin-top:10px;padding:10px;border-radius:10px
 <details>
   <summary>EDITAR PARTICIPANTES</summary>
   <textarea id="prizes" spellcheck="false"></textarea>
-  <p class="hint">Un nombre por línea (mínimo 5, máximo 16).</p>
+  <p class="hint">Un nombre por línea (mínimo 4, máximo 16).</p>
   <div class="row">
     <button id="apply">Aplicar</button>
     <button id="reset">Restablecer</button>
@@ -80,15 +80,15 @@ textarea{width:100%;height:150px;margin-top:10px;padding:10px;border-radius:10px
 
 <script>
 (function(){
-  var DEFAULT=["Ana","Luis","Marta","Pedro","Sofía","Juan","Laura","Carlos"];
-  var KEY="gold90_sorteo_nombres";
+  var DEFAULT=["Carlos Lozano","Tomás Amaya","Alejandro Montoya","Sofía"];
+  var KEY="gold90_sorteo_nombres_v2";
   var COLORS=["#d4af37","#14110a","#a6802c","#1f1a0c"],TEXT=["#1a1405","#f3ead2","#1a1405","#f3ead2"];
   var cv=document.getElementById("wheel"),ctx=cv.getContext("2d"),btn=document.getElementById("spin"),ta=document.getElementById("prizes"),st=document.getElementById("status");
   var S=cv.width,C=S/2,R=C-18;
   var names=[],items=[],angle=0,spinning=false,gone={};
   var phase=1,round=0,results=[],plan=null,secret="";
 
-  function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length>=5)return s}catch(e){}return DEFAULT.slice()}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length>=4)return s}catch(e){}return DEFAULT.slice()}
   function getSecret(){var h=decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
     for(var i=0;i<names.length;i++)if(names[i].toLowerCase()===h)return names[i];return ""}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -163,7 +163,7 @@ textarea{width:100%;height:150px;margin-top:10px;padding:10px;border-radius:10px
   btn.onclick=step;document.getElementById("close").onclick=closeM;
   document.getElementById("apply").onclick=function(){if(spinning)return;
     var l=ta.value.split("\n").map(function(s){return s.trim()}).filter(Boolean).slice(0,16);
-    if(l.length<5){alert("Pon al menos 5 nombres.");return}
+    if(l.length<4){alert("Pon al menos 4 nombres.");return}
     names=l;ta.value=l.join("\n");try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}newGame()};
   document.getElementById("reset").onclick=function(){if(spinning)return;names=DEFAULT.slice();ta.value=names.join("\n");try{localStorage.removeItem(KEY)}catch(e){}newGame()};
   window.addEventListener("hashchange",newGame);
