@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOLD90 · Ruleta</title>
+<meta name="theme-color" content="#050505">
+<style>
+:root{
+  --g1:#f7e7a6;--g2:#d4af37;--g3:#a6802c;--g4:#5e4515;
+  --bg:#050505;--tx:#f3ead2;--dim:rgba(243,234,210,.58);
+  --line:rgba(212,175,55,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;gap:18px;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 0%,#1b1608 0%,var(--bg) 60%)}
+h1{margin:6px 0 0;font-size:26px;letter-spacing:.32em;font-weight:700;
+  background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{margin:0;color:var(--dim);font-size:14px;text-align:center}
+.stage{position:relative;width:min(92vw,440px);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 30px rgba(212,175,55,.18))}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:44px;z-index:2;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+button{font:inherit;cursor:pointer}
+.spin{padding:15px 54px;border-radius:999px;border:1px solid var(--g1);color:#1a1405;font-weight:800;
+  letter-spacing:.2em;font-size:16px;
+  background:linear-gradient(135deg,var(--g1),var(--g3) 28%,var(--g4) 50%,var(--g2) 72%,var(--g1));
+  box-shadow:0 6px 24px rgba(212,175,55,.3)}
+.spin:disabled{opacity:.55;cursor:default}
+.spin:not(:disabled):active{transform:scale(.97)}
+details{width:min(92vw,440px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
+summary{cursor:pointer;color:var(--g2);letter-spacing:.12em;font-size:13px}
+textarea{width:100%;height:150px;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--line);
+  background:#0c0c0c;color:var(--tx);font:inherit;font-size:14px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.row button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--tx)}
+.hint{margin:8px 0 0;color:var(--dim);font-size:12px}
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:10;padding:20px}
+#modal.on{display:flex}
+.card{width:min(90vw,360px);text-align:center;padding:30px 22px;border-radius:20px;border:1px solid var(--g2);
+  background:linear-gradient(160deg,#17130a,#070707);box-shadow:0 0 60px rgba(212,175,55,.25);
+  animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.card small{color:var(--dim);letter-spacing:.25em;font-size:12px}
+.card h2{margin:12px 0 22px;font-size:30px;line-height:1.15;
+  background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card button{padding:12px 34px;border-radius:999px;border:1px solid var(--g2);background:transparent;color:var(--g1);letter-spacing:.15em}
+</style>
+</head>
+<body>
+<h1>GOLD90</h1>
+<p class="sub">Gira la ruleta y gana tu premio</p>
+
+<div class="stage">
+  <svg class="pointer" viewBox="0 0 34 44"><path d="M17 44 2 10a17 17 0 1 1 30 0z" fill="#f7e7a6" stroke="#5e4515" stroke-width="2"/><circle cx="17" cy="15" r="5" fill="#050505"/></svg>
+  <canvas id="wheel" width="880" height="880"></canvas>
+</div>
+
+<button class="spin" id="spin">GIRAR</button>
+
+<details>
+  <summary>EDITAR PREMIOS</summary>
+  <textarea id="prizes" spellcheck="false"></textarea>
+  <p class="hint">Un premio por línea (mínimo 2, máximo 16). Cada uno tiene la misma probabilidad.</p>
+  <div class="row">
+    <button id="apply">Aplicar</button>
+    <button id="reset">Restablecer</button>
+  </div>
+</details>
+
+<div id="modal"><div class="card">
+  <small>¡FELICIDADES!</small>
+  <h2 id="win"></h2>
+  <button id="close">CERRAR</button>
+</div></div>
+
+<script>
+(function(){
+  var DEFAULT = ["10% de descuento","Sigue participando","Envío gratis","Un sello extra","15% de descuento","Sigue participando","Accesorio gratis","20% de descuento"];
+  var KEY = "gold90_ruleta_premios";
+  var COLORS = ["#d4af37","#14110a","#a6802c","#1f1a0c"];
+  var TEXT   = ["#1a1405","#f3ead2","#1a1405","#f3ead2"];
+
+  var cv = document.getElementById("wheel"), ctx = cv.getContext("2d");
+  var btn = document.getElementById("spin"), ta = document.getElementById("prizes");
+  var S = cv.width, C = S/2, R = C - 18;
+  var prizes = [], angle = 0, spinning = false;
+
+  function load(){
+    try{ var s = JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(s) && s.length>=2) return s; }catch(e){}
+    return DEFAULT.slice();
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(prizes)); }catch(e){} }
+
+  function fit(text, max){
+    var size = 40;
+    ctx.font = "700 "+size+"px system-ui,sans-serif";
+    while(ctx.measureText(text).width > max && size > 18){ size -= 2; ctx.font = "700 "+size+"px system-ui,sans-serif"; }
+    if(ctx.measureText(text).width > max){
+      while(text.length > 3 && ctx.measureText(text+"…").width > max) text = text.slice(0,-1);
+      text += "…";
+    }
+    return text;
+  }
+
+  function draw(){
+    var n = prizes.length, a = 2*Math.PI/n;
+    ctx.clearRect(0,0,S,S);
+    // outer ring
+    var g = ctx.createLinearGradient(0,0,S,S);
+    g.addColorStop(0,"#f7e7a6"); g.addColorStop(.5,"#5e4515"); g.addColorStop(1,"#d4af37");
+    ctx.beginPath(); ctx.arc(C,C,C-2,0,7); ctx.fillStyle = g; ctx.fill();
+    for(var i=0;i<n;i++){
+      var s = angle + i*a - Math.PI/2 - a/2; // slice i centered at top when angle=0
+      ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R,s,s+a); ctx.closePath();
+      var ci = (n % 2 === 1 && i === n-1) ? 2 : i % 4;
+      ctx.fillStyle = COLORS[ci]; ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.save();
+      ctx.translate(C,C); ctx.rotate(s + a/2);
+      ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = TEXT[ci];
+      ctx.fillText(fit(prizes[i], R*0.62), R-34, 0);
+      ctx.restore();
+    }
+    // hub
+    var h = ctx.createRadialGradient(C-14,C-14,4,C,C,70);
+    h.addColorStop(0,"#f7e7a6"); h.addColorStop(1,"#5e4515");
+    ctx.beginPath(); ctx.arc(C,C,64,0,7); ctx.fillStyle = h; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = "#050505"; ctx.stroke();
+    ctx.fillStyle = "#050505"; ctx.font = "800 30px system-ui,sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("90", C, C+2);
+  }
+
+  function spin(){
+    if(spinning) return;
+    spinning = true; btn.disabled = true;
+    var n = prizes.length, a = 2*Math.PI/n;
+    var win = Math.floor(Math.random()*n);
+    // want slice `win` centered under the pointer: final angle ≡ -win*a (mod 2π)
+    var jitter = (Math.random()-.5)*a*.7;
+    var cur = ((angle % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+    var target = (2*Math.PI - win*a + jitter) % (2*Math.PI);
+    var delta = target - cur; if(delta < 0) delta += 2*Math.PI;
+    var total = delta + 2*Math.PI*(5 + Math.floor(Math.random()*3));
+    var start = angle, dur = 5200, t0 = performance.now();
+    (function frame(t){
+      var p = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-p,4);
+      angle = start + total*e; draw();
+      if(p < 1) return requestAnimationFrame(frame);
+      spinning = false; btn.disabled = false;
+      document.getElementById("win").textContent = prizes[win];
+      document.getElementById("modal").classList.add("on");
+    })(t0);
+  }
+
+  function setPrizes(list){
+    prizes = list; ta.value = list.join("\n"); angle = 0; draw(); save();
+  }
+
+  btn.onclick = spin;
+  document.getElementById("close").onclick = function(){ document.getElementById("modal").classList.remove("on"); };
+  document.getElementById("apply").onclick = function(){
+    if(spinning) return;
+    var l = ta.value.split("\n").map(function(s){return s.trim();}).filter(Boolean).slice(0,16);
+    if(l.length < 2){ alert("Pon al menos 2 premios."); return; }
+    setPrizes(l);
+  };
+  document.getElementById("reset").onclick = function(){ if(!spinning) setPrizes(DEFAULT.slice()); };
+
+  setPrizes(load());
+})();
+</script>
+</body>
+</html>
