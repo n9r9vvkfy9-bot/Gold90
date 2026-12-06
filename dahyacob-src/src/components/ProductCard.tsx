@@ -43,10 +43,10 @@ export default function ProductCard({ p, compact = false }: { p: Product; compac
         <span className="price">{money(p.precio)}</span>
         {!compact && <button
           disabled={p.agotado}
-          onClick={() => (p.tallas.length ? (location.hash = `/p/${p.id}`) : add(p))}
+          onClick={() => (p.precio === 0 || p.tallas.length ? (location.hash = `/p/${p.id}`) : add(p))}
           className="btn btn-o mt-auto w-full disabled:opacity-40"
         >
-          {p.tallas.length ? 'Elegir talla' : 'Agregar'}
+          {p.precio === 0 ? 'Ver modelo' : p.tallas.length ? 'Elegir talla' : 'Agregar'}
         </button>}
       </div>
     </article>

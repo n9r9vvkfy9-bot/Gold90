@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, Search, ShoppingCart, User, X } from 'lucide-react'
-import { money } from '../data/products'
+import { cop } from '../data/products'
 import { useStore } from '../store'
 
 const LINKS: [string, string][] = [
@@ -51,7 +51,7 @@ export default function Header() {
           </div>
           <button aria-label={`Carrito, ${count} productos`} onClick={() => setOpen(true)} className="flex h-full w-16 items-center justify-center gap-1 bg-rose px-2 text-ink lg:w-[106px] lg:flex-col lg:gap-0">
             <ShoppingCart size={26} strokeWidth={1.5} />
-            <span className="flex gap-2 text-xs"><span key={bump} className="pop font-bold">{count}</span><span className="hidden lg:inline">{money(subtotal)}</span></span>
+            <span className="flex gap-2 text-xs"><span key={bump} className="pop font-bold">{count}</span><span className="hidden lg:inline">{cop(subtotal)}</span></span>
           </button>
           <button className="px-4 lg:hidden" aria-label="Abrir menú" onClick={() => setMenu(true)}><Menu /></button>
         </div>

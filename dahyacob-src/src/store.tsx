@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { WHATSAPP, money, products, type Product } from './data/products'
+import { WHATSAPP, cop, products, type Product } from './data/products'
 
 export interface CartLine { id: string; talla?: number; qty: number }
 
@@ -62,11 +62,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       checkoutUrl: () => {
         const items = lines.map((l) => {
           const p = findProduct(l.id)!
-          return `• ${p.nombre}${l.talla ? ` · Talla ${l.talla}` : ''} · x${l.qty} · ${money(p.precio * l.qty)}`
+          return `• ${p.nombre}${l.talla ? ` · Talla ${l.talla}` : ''} · x${l.qty} · ${cop(p.precio * l.qty)}`
         })
         const msg = [
           '¡Hola Dahyacob! Quiero hacer este pedido:', '', ...items, '',
-          `Total: ${money(subtotal)}`, '',
+          `Total: ${cop(subtotal)}`, '',
           'Nombre:', 'Ciudad:', 'Dirección:',
         ].join('\n')
         return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`

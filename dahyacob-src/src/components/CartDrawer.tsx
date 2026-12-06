@@ -1,5 +1,5 @@
 import { Minus, Plus, Trash2, X } from 'lucide-react'
-import { money } from '../data/products'
+import { cop } from '../data/products'
 import { findProduct, useStore } from '../store'
 import Img from './Img'
 import { kindOf } from './Art'
@@ -25,7 +25,7 @@ export default function CartDrawer() {
                 <Img src={import.meta.env.BASE_URL + p.fotos[0]} alt={p.nombre} kind={kindOf(p)} className="h-24 w-20 rounded-lg" />
                 <div className="flex-1">
                   <p className="label">{p.nombre}</p>
-                  <p className="text-sm">{l.talla ? `Talla ${l.talla} · ` : ''}{money(p.precio)}</p>
+                  <p className="text-sm">{l.talla ? `Talla ${l.talla} · ` : ''}{cop(p.precio)}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <button aria-label="Menos" onClick={() => setQty(l.id, l.talla, l.qty - 1)} className="rounded-full border border-rose p-1"><Minus size={14} /></button>
                     <span aria-live="polite">{l.qty}</span>
@@ -38,7 +38,7 @@ export default function CartDrawer() {
           })}
         </ul>
         <div className="border-t border-rose/60 p-4">
-          <p className="mb-3 flex justify-between"><span className="label">Subtotal</span><span className="price">{money(subtotal)}</span></p>
+          <p className="mb-3 flex justify-between"><span className="label">Subtotal</span><span className="price">{cop(subtotal)}</span></p>
           <a href={lines.length ? checkoutUrl() : undefined} target="_blank" rel="noreferrer" aria-disabled={!lines.length} className={`btn block text-center ${lines.length ? '' : 'pointer-events-none opacity-40'}`}>Finalizar pedido por WhatsApp</a>
         </div>
       </aside>

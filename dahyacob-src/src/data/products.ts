@@ -71,8 +71,11 @@ const CON_FOTOS: Product[] = [
     categoria: 'Sandalias',
     subcategoria: 'Sandalias',
     precio: 130000,
-    fotos: Array.from({ length: 10 }, (_, i) => `img/sandalias-senda/sandalias-senda-${i + 1}.jpg`),
-    colores: ['Negro texturizado', 'Animal print', 'Crema', 'Cuadros, rojo y negro', 'Rojo', 'Negro y blanco', 'Azul', 'Dorado y crema', 'Negro y blanco cruzada', 'Negro y rojo'],
+    fotos: [
+      ...Array.from({ length: 10 }, (_, i) => `img/sandalias-senda/sandalias-senda-${i + 1}.jpg`),
+      ...Array.from({ length: 4 }, (_, i) => `img/sandalias-senda-extra/sandalias-senda-extra-${i + 1}.jpg`),
+    ],
+    colores: ['Negro texturizado', 'Animal print', 'Crema', 'Cuadros, rojo y negro', 'Rojo', 'Negro y blanco', 'Azul', 'Dorado y crema', 'Negro y blanco cruzada', 'Negro y rojo', 'Fucsia', 'Fucsia (par)', 'Rojo reptil', 'Rojo reptil (par)'],
     tallas: SIZES,
   },
   {
@@ -315,6 +318,57 @@ const CON_FOTOS: Product[] = [
     colores: ['Beige', 'Plata', 'Verde'],
     tallas: SIZES,
   },
+  // Sin precio todavía: se muestran con «Consultar precio» y pedido por WhatsApp (precio: 0).
+  {
+    id: 'sandalias-doble-hebilla',
+    nombre: 'Sandalias doble hebilla',
+    categoria: 'Sandalias',
+    subcategoria: 'Sandalias deportivas',
+    precio: 0,
+    fotos: Array.from({ length: 4 }, (_, i) => `img/sandalias-doble-hebilla/sandalias-doble-hebilla-${i + 1}.jpg`),
+    colores: ['Rosa palo', 'Rosa palo (par)', 'Dorado', 'Dorado (par)'],
+    tallas: SIZES,
+  },
+  {
+    id: 'sandalias-dijes',
+    nombre: 'Sandalias cruzadas con dijes',
+    categoria: 'Sandalias',
+    subcategoria: 'Sandalias deportivas',
+    precio: 0,
+    fotos: Array.from({ length: 2 }, (_, i) => `img/sandalias-dijes/sandalias-dijes-${i + 1}.jpg`),
+    colores: ['Beige', 'Beige (par)'],
+    tallas: SIZES,
+  },
+  {
+    id: 'sandalias-anudada-tobillera',
+    nombre: 'Sandalias anudadas con tobillera',
+    categoria: 'Sandalias',
+    subcategoria: 'Sandalias deportivas',
+    precio: 0,
+    fotos: ['img/sandalias-anudada-tobillera/sandalias-anudada-tobillera-1.jpg'],
+    colores: ['Negro'],
+    tallas: SIZES,
+  },
+  {
+    id: 'tacon-mono-cafe',
+    nombre: 'Tacón con moño',
+    categoria: 'Sandalias',
+    subcategoria: 'Tacones',
+    precio: 0,
+    fotos: ['img/tacon-mono-cafe/tacon-mono-cafe-1.jpg'],
+    colores: ['Café'],
+    tallas: SIZES,
+  },
+  {
+    id: 'mocasines-cobre',
+    nombre: 'Mocasines cobre',
+    categoria: 'Mocasines',
+    subcategoria: 'Mocasines',
+    precio: 0,
+    fotos: Array.from({ length: 2 }, (_, i) => `img/mocasines-cobre/mocasines-cobre-${i + 1}.jpg`),
+    colores: ['Cobre tejido', 'Cobre liso'],
+    tallas: SIZES,
+  },
   {
     id: 'morrales',
     nombre: 'Morrales',
@@ -407,6 +461,11 @@ const ESTILOS: Record<string, Estilo[]> = {
   'sandalias-punta-fina': ['formal'],
   'sandalias-deportivas': ['comodo', 'diario'],
   'sandalias-deportivas-155b': ['comodo', 'diario'],
+  'sandalias-doble-hebilla': ['comodo', 'diario'],
+  'sandalias-dijes': ['comodo', 'diario'],
+  'sandalias-anudada-tobillera': ['comodo', 'diario'],
+  'tacon-mono-cafe': ['formal'],
+  'mocasines-cobre': ['formal', 'diario'],
 }
 const TENIS: Estilo[] = ['diario', 'comodo']
 
@@ -425,12 +484,13 @@ export const estilos: Record<Estilo, { titulo: string; texto: string }> = {
 
 export const categories: Record<Category, string[]> = {
   Tenis: ['Tenis', 'Tenis Samba', 'Tenis Lumina'],
-  Sandalias: ['Sandalias', 'Plataformas', 'Sandalias deportivas', 'Sandalias punta fina'],
+  Sandalias: ['Sandalias', 'Plataformas', 'Sandalias deportivas', 'Sandalias punta fina', 'Tacones'],
   Mocasines: ['Mocasines', 'Mocasines planos', 'Mocasines charol', 'Zapatos livianos'],
   Bolsos: ['Bolsos grandes', 'Bolsos pequeños', 'Morrales'],
   Correas: ['Correas'],
 }
 
-export const money = (n: number) => '$' + n.toLocaleString('es-CO')
+export const cop = (n: number) => '$' + n.toLocaleString('es-CO')
+export const money = (n: number) => (n > 0 ? cop(n) : 'Consultar precio')
 export const WHATSAPP = '573150950719'
 export const INSTAGRAM = 'https://www.instagram.com/calzadocuerodahyacob_'

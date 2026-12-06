@@ -30,7 +30,7 @@ export default function ProductDetail({ id }: { id: string }) {
 
   const needSize = p.tallas.length > 0
   const tryAdd = () => (needSize && !talla ? setWarn(true) : (add(p, talla, qty), setWarn(false)))
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Dahyacob! Quiero pedir: ${p.nombre}${talla ? `, talla ${talla}` : ''} (${money(p.precio)})`)}`
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Dahyacob! Quiero pedir: ${p.nombre}${talla ? `, talla ${talla}` : ''} ${p.precio > 0 ? `(${money(p.precio)})` : '. ¿Cuál es el precio?'}`)}`
   const related = products.filter((x) => x.categoria === p.categoria && x.id !== p.id).slice(0, 4)
 
   return (
@@ -75,15 +75,15 @@ export default function ProductDetail({ id }: { id: string }) {
             </fieldset>
           )}
 
-          <div className="mt-6 flex items-center gap-3">
+          {p.precio > 0 && <div className="mt-6 flex items-center gap-3">
             <div className="flex items-center rounded-full border border-rose bg-pearl">
               <button aria-label="Menos" className="px-4 py-2" onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
               <span aria-live="polite" className="w-6 text-center">{qty}</span>
               <button aria-label="Más" className="px-4 py-2" onClick={() => setQty(qty + 1)}>+</button>
             </div>
-          </div>
-          <button disabled={p.agotado} onClick={tryAdd} className="btn mt-4 w-full py-4 text-sm disabled:opacity-40">Agregar al carrito</button>
-          <a href={wa} target="_blank" rel="noreferrer" className="btn btn-o mt-3 block w-full py-4 text-center text-sm">Pedir por WhatsApp</a>
+          </div>}
+          {p.precio > 0 && <button disabled={p.agotado} onClick={tryAdd} className="btn mt-4 w-full py-4 text-sm disabled:opacity-40">Agregar al carrito</button>}
+          <a href={wa} target="_blank" rel="noreferrer" className={p.precio > 0 ? 'btn btn-o mt-3 block w-full py-4 text-center text-sm' : 'btn mt-4 block w-full py-4 text-center text-sm'}>{p.precio > 0 ? 'Pedir por WhatsApp' : 'Consultar precio por WhatsApp'}</a>
 
           <div className="mt-8 divide-y divide-rose/60 border-y border-rose/60">
             {[
