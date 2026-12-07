@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { WHATSAPP, money, products } from '../data/products'
 import { useStore } from '../store'
 import Img from './Img'
+import { thumb, colorsOf } from '../data/helpers'
 import { kindOf } from './Art'
 import ProductGrid from './ProductGrid'
 
@@ -30,6 +31,15 @@ export default function ProductDetail({ id }: { id: string }) {
   const tryAdd = () => (needSize && !talla ? setWarn(true) : (add(p, talla, qty), setWarn(false)))
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Dahyacob! Quiero pedir: ${p.nombre}${talla ? `, talla ${talla}` : ''} ${p.precio > 0 ? `(${money(p.precio)})` : '. ¿Cuál es el precio?'}`)}`
   const related = products.filter((x) => x.categoria === p.categoria && x.id !== p.id).slice(0, 4)
+  // Completa tu look: accesorios para un zapato (o zapatos para un accesorio), priorizando los que combinan en color
+  const esAccesorio = p.categoria === 'Bolsos' || p.categoria === 'Correas'
+  const mios = colorsOf(p)
+  const look = products
+    .filter((x) => x.id !== p.id && (x.categoria === 'Bolsos' || x.categoria === 'Correas') !== esAccesorio)
+    .map((x) => ({ x, s: colorsOf(x).filter((c) => mios.includes(c)).length }))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 4)
+    .map((o) => o.x)
 
   return (
     <div>
@@ -48,7 +58,7 @@ export default function ProductDetail({ id }: { id: string }) {
           <div className="mt-3 flex gap-2">
             {p.fotos.map((f, k) => (
               <button key={f} aria-label={p.colores?.[k] ? `Ver color ${p.colores[k]}` : `Ver foto ${k + 1}`} onClick={() => setPhoto(k)} className={`h-20 w-16 overflow-hidden rounded-lg border-2 ${k === photo ? 'border-gold' : 'border-transparent'}`}>
-                <Img src={base + f} alt={p.nombre} kind={kindOf(p)} className="h-full w-full" />
+                <Img src={base + thumb(f)} alt={p.nombre} kind={kindOf(p)} className="h-full w-full" />
               </button>
             ))}
           </div>
@@ -95,6 +105,7 @@ export default function ProductDetail({ id }: { id: string }) {
           </div>
         </div>
       </div>
+      <ProductGrid items={look} title="Completa tu look" />
       <ProductGrid items={related} title="También te puede gustar" />
     </div>
   )

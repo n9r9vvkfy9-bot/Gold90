@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { categories, products, type Category } from '../data/products'
-import ProductGrid from './ProductGrid'
+import FilteredGrid from './FilteredGrid'
 
 export default function CategoryPage({ cat, sub }: { cat: Category; sub?: string }) {
   const [order, setOrder] = useState<'asc' | 'desc' | ''>('')
@@ -14,7 +14,7 @@ export default function CategoryPage({ cat, sub }: { cat: Category; sub?: string
   return (
     <div>
       <ProductGridHeader cat={cat} subs={subs} sub={sub} order={order} setOrder={setOrder} />
-      <ProductGrid items={items} />
+      <FilteredGrid key={`${cat}/${sub ?? ''}`} items={items} />
     </div>
   )
 }

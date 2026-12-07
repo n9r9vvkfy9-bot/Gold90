@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Heart } from 'lucide-react'
 import { money, type Product } from '../data/products'
 import { useStore } from '../store'
 import Img from './Img'
+import { thumb } from '../data/helpers'
 import { kindOf } from './Art'
 
 export default function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
@@ -20,7 +21,7 @@ export default function ProductCard({ p, compact = false }: { p: Product; compac
         onTouchStart={(e) => setX0(e.touches[0].clientX)}
         onTouchEnd={(e) => { if (x0 !== null && Math.abs(e.changedTouches[0].clientX - x0) > 40) go(e.changedTouches[0].clientX < x0 ? 1 : -1); setX0(null) }}
       >
-        <a href={`#/p/${p.id}`} aria-label={p.nombre}><Img src={base + p.fotos[i]} alt={p.nombre} kind={kindOf(p)} className="h-full w-full" /></a>
+        <a href={`#/p/${p.id}`} aria-label={p.nombre}><Img src={base + thumb(p.fotos[i])} alt={p.nombre} kind={kindOf(p)} className="h-full w-full" /></a>
         <button aria-label={fav ? 'Quitar de favoritos' : 'Agregar a favoritos'} aria-pressed={fav} onClick={() => toggleFav(p.id)} className="absolute right-2 top-2 rounded-full bg-white/80 p-1.5">
           <Heart size={18} className={fav ? 'fill-gold text-gold' : ''} />
         </button>

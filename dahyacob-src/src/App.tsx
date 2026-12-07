@@ -12,6 +12,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import ProductDetail from './components/ProductDetail'
 import ProductGrid from './components/ProductGrid'
+import FilteredGrid from './components/FilteredGrid'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import { categories, estilos, products, type Category, type Estilo } from './data/products'
 import Clientas from './components/Clientas'
@@ -27,8 +28,8 @@ function Page({ route }: { route: string }) {
     const q = a.toLowerCase()
     return <ProductGrid title={`Resultados para “${a}”`} items={products.filter((p) => `${p.nombre} ${p.subcategoria} ${p.categoria}`.toLowerCase().includes(q))} />
   }
-  if (kind === 'tienda') return <ProductGrid title="Toda la tienda" items={products} />
-  if (kind === 'estilo' && a in estilos) return <ProductGrid title={estilos[a as Estilo].titulo} items={products.filter((p) => p.estilos?.includes(a as Estilo))} />
+  if (kind === 'tienda') return <FilteredGrid title="Toda la tienda" items={products} />
+  if (kind === 'estilo' && a in estilos) return <FilteredGrid key={a} title={estilos[a as Estilo].titulo} items={products.filter((p) => p.estilos?.includes(a as Estilo))} />
   if (kind === 'favoritos') return <ProductGrid title="Tus favoritos" items={products.filter((p) => favs.includes(p.id))} />
   const byCat = (c: Category) => products.filter((p) => p.categoria === c)
   const zapatos = products.filter((p) => p.categoria !== 'Bolsos' && p.categoria !== 'Correas')

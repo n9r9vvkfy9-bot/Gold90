@@ -2,6 +2,7 @@ import { Minus, Plus, Trash2, X } from 'lucide-react'
 import { cop } from '../data/products'
 import { findProduct, useStore } from '../store'
 import Img from './Img'
+import { thumb } from '../data/helpers'
 import { kindOf } from './Art'
 
 export default function CartDrawer() {
@@ -22,7 +23,7 @@ export default function CartDrawer() {
             if (!p) return null
             return (
               <li key={l.id + l.talla} className="flex gap-3">
-                <Img src={import.meta.env.BASE_URL + p.fotos[0]} alt={p.nombre} kind={kindOf(p)} className="h-24 w-20 rounded-lg" />
+                <Img src={import.meta.env.BASE_URL + thumb(p.fotos[0])} alt={p.nombre} kind={kindOf(p)} className="h-24 w-20 rounded-lg" />
                 <div className="flex-1">
                   <p className="label">{p.nombre}</p>
                   <p className="text-sm">{l.talla ? `Talla ${l.talla} · ` : ''}{cop(p.precio)}</p>
