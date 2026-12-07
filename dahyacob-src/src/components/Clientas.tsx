@@ -21,7 +21,7 @@ export default function Clientas() {
         {FOTOS.map((f, i) => (
           <Reveal key={f.n} delay={i * 120}>
             <figure className="group overflow-hidden bg-[#f5f5f5]">
-              <img src={`${base}img/clientas/clienta-${f.n}.jpg`} alt={f.alt} loading="lazy" style={{ objectPosition: f.pos }} className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+              <img src={`${base}img/clientas/clienta-${f.n}.jpg`} alt={f.alt} loading="lazy" style={{ objectPosition: f.pos }} className="aspect-[4/5] w-full object-cover" />
             </figure>
           </Reveal>
         ))}

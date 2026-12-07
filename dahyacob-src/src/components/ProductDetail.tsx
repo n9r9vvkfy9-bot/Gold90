@@ -22,8 +22,6 @@ export default function ProductDetail({ id }: { id: string }) {
   const [photo, setPhoto] = useState(0)
   const [talla, setTalla] = useState<number>()
   const [qty, setQty] = useState(1)
-  const [zoom, setZoom] = useState(false)
-  const [pos, setPos] = useState('50% 50%')
   const [warn, setWarn] = useState(false)
   const x0 = useRef<number | null>(null)
   if (!p) return <p className="p-10 text-center">Producto no encontrado. <a className="underline" href="#/">Volver al inicio</a></p>
@@ -38,13 +36,11 @@ export default function ProductDetail({ id }: { id: string }) {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
         <div>
           <div
-            className="aspect-[4/5] cursor-zoom-in overflow-hidden rounded-2xl bg-pearl"
-            onMouseEnter={() => setZoom(true)} onMouseLeave={() => setZoom(false)}
-            onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setPos(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`) }}
+            className="aspect-[4/5] overflow-hidden rounded-2xl bg-pearl"
             onTouchStart={(e) => (x0.current = e.touches[0].clientX)}
             onTouchEnd={(e) => { if (x0.current !== null && Math.abs(e.changedTouches[0].clientX - x0.current) > 40) setPhoto((photo + (e.changedTouches[0].clientX < x0.current ? 1 : p.fotos.length - 1)) % p.fotos.length) }}
           >
-            <div className="h-full w-full transition-transform duration-200" style={{ transform: zoom ? 'scale(1.8)' : 'none', transformOrigin: pos }}>
+            <div className="h-full w-full transition-transform duration-200" >
               <Img src={base + p.fotos[photo]} alt={p.nombre} kind={kindOf(p)} eager className="h-full w-full" />
             </div>
           </div>
