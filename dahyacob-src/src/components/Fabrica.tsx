@@ -12,7 +12,7 @@ export default function Fabrica() {
         <h2 id="fab-t" className="mt-1 font-serif text-4xl font-bold uppercase leading-tight lg:text-5xl">Hecho en Colombia, de principio a fin</h2>
         <div className="mx-auto mt-5 h-px w-[100px] bg-ink" />
         <p className="mt-6 text-lg font-light leading-8">
-          Somos una fábrica colombiana de calzado de cuero. Todo lo que ves en esta página se hace en Colombia, con cuidado y a mano:
+          Somos una fábrica de calzado de cuero en Santander, Colombia. Todo lo que ves en esta página se hace en Colombia, con cuidado y a mano:
           desde cortar el cuero hasta armar cada par.
         </p>
         <p className="mt-4 text-base font-light leading-7">

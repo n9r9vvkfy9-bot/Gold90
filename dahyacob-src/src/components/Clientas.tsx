@@ -11,17 +11,17 @@ const FOTOS = [
 
 export default function Clientas() {
   return (
-    <section id="clientas" aria-labelledby="cli-t" className="bg-white py-16 lg:py-24">
+    <section id="clientas" aria-labelledby="cli-t" className="bg-white py-14 lg:py-16">
       <Reveal className="mx-auto max-w-2xl px-5 text-center">
         <p className="font-script text-4xl text-gold">Gracias por elegirnos</p>
-        <h2 id="cli-t" className="mt-1 font-serif text-4xl font-bold uppercase leading-tight lg:text-5xl">Clientas felices</h2>
+        <h2 id="cli-t" className="mt-1 font-serif text-4xl font-bold uppercase leading-tight lg:text-4xl">Clientas felices</h2>
         <p className="mt-4 text-base font-light leading-7">Ellas ya estrenaron su par Dahyacob. ¡Te esperamos pronto en la tienda!</p>
       </Reveal>
-      <div className="mx-auto mt-12 grid max-w-[1224px] gap-4 px-5 md:grid-cols-3 lg:px-0">
+      <div className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 px-5 sm:gap-4">
         {FOTOS.map((f, i) => (
           <Reveal key={f.n} delay={i * 120}>
             <figure className="group overflow-hidden bg-[#f5f5f5]">
-              <img src={`${base}img/clientas/clienta-${f.n}.jpg`} alt={f.alt} loading="lazy" style={{ objectPosition: f.pos }} className="aspect-[4/5] w-full object-cover" />
+              <img src={`${base}img/clientas/clienta-${f.n}.jpg`} alt={f.alt} loading="lazy" style={{ objectPosition: f.pos }} className="aspect-[3/4] w-full object-cover" />
             </figure>
           </Reveal>
         ))}

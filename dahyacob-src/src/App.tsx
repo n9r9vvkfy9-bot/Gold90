@@ -16,6 +16,8 @@ import FilteredGrid from './components/FilteredGrid'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import { categories, estilos, products, type Category, type Estilo } from './data/products'
 import Clientas from './components/Clientas'
+import Lookbook from './components/Lookbook'
+import Santander from './components/Santander'
 import { useStore, useRoute } from './store'
 
 
@@ -45,7 +47,9 @@ function Page({ route }: { route: string }) {
       <PromoBanner />
       <ProductCarousel kicker="Las favoritas" title="Más vendidos" items={popular} outline />
       <ProductCarousel kicker="Complementa tu look" title="Bolsos y accesorios" items={[...byCat('Bolsos'), ...byCat('Correas')].slice(0, 10)} outline to="#/c/Bolsos" />
+      <Lookbook />
       <Clientas />
+      <Santander />
       <BenefitsBar />
     </>
   )
