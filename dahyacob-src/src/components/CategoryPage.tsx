@@ -9,7 +9,11 @@ export default function CategoryPage({ cat, sub }: { cat: Category; sub?: string
   const subs = [...categories[cat]].sort((a, b) => all.filter((p) => p.subcategoria === b).length - all.filter((p) => p.subcategoria === a).length)
   const items = all
     .filter((p) => !sub || p.subcategoria === sub)
-    .sort((a, b) => (order === 'asc' ? a.precio - b.precio : order === 'desc' ? b.precio - a.precio : 0))
+    .sort((a, b) => {
+      if (!order) return 0
+      if (!a.precio || !b.precio) return (a.precio ? 0 : 1) - (b.precio ? 0 : 1) // sin precio, al final
+      return order === 'asc' ? a.precio - b.precio : b.precio - a.precio
+    })
 
   return (
     <div>

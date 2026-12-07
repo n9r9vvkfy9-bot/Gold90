@@ -18,6 +18,7 @@ export default function Hero() {
           <h1 className="rise mt-2 max-w-2xl font-serif text-4xl font-bold uppercase leading-tight lg:text-[46px]" style={{ animationDelay: '150ms' }}>Te damos la bienvenida a Dahyacob</h1>
           <p className="rise mt-3 text-xl font-light lg:text-[22px]" style={{ animationDelay: '300ms' }}>Calidad y comodidad 100% en cuero</p>
           <button onClick={() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })} className="btn rise mt-6 inline-block" style={{ animationDelay: '450ms' }}>Ver colección</button>
+          <a href="#/quiz" className="btn rise ml-3 mt-6 inline-block !border !border-white !bg-transparent !text-white hover:!bg-white hover:!text-ink" style={{ animationDelay: '600ms' }}>Encuentra tu par</a>
         </div>
       </div>
     </section>

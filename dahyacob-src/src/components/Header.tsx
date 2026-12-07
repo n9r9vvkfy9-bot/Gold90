@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, Search, ShoppingCart, User, X } from 'lucide-react'
+import { Heart, Menu, Search, ShoppingCart, X } from 'lucide-react'
 import { cop } from '../data/products'
 import { useStore } from '../store'
 
@@ -8,7 +8,7 @@ const LINKS: [string, string][] = [
 ]
 
 export default function Header() {
-  const { count, bump, subtotal, setOpen } = useStore()
+  const { count, bump, subtotal, setOpen, favs } = useStore()
   const [menu, setMenu] = useState(false)
   const [searching, setSearching] = useState(false)
   const [q, setQ] = useState('')
@@ -47,7 +47,7 @@ export default function Header() {
             ) : (
               <button aria-label="Buscar" onClick={() => setSearching(true)}><Search size={24} strokeWidth={1.5} /></button>
             )}
-            <a href="#/favoritos" aria-label="Favoritos" className="hidden sm:block"><User size={24} strokeWidth={1.5} /></a>
+            <a href="#/favoritos" aria-label={`Favoritos (${favs.length})`} className="relative hidden sm:block"><Heart size={24} strokeWidth={1.5} />{favs.length > 0 && <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-white">{favs.length}</span>}</a>
           </div>
           <button aria-label={`Carrito, ${count} productos`} onClick={() => setOpen(true)} className="flex h-full w-16 items-center justify-center gap-1 bg-rose px-2 text-ink lg:w-[106px] lg:flex-col lg:gap-0">
             <ShoppingCart size={26} strokeWidth={1.5} />
@@ -65,7 +65,8 @@ export default function Header() {
               <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar productos" placeholder="Buscar…" className="w-full border border-rose px-4 py-2 text-sm" />
             </form>
             {LINKS.map(([t, h]) => <a key={t} href={h} onClick={() => setMenu(false)} className="block py-3 text-base font-medium uppercase tracking-[2px]">{t}</a>)}
-            <a href="#/favoritos" onClick={() => setMenu(false)} className="block py-3 text-base font-medium uppercase tracking-[2px]">Favoritos</a>
+            <a href="#/quiz" onClick={() => setMenu(false)} className="block py-3 text-base font-medium uppercase tracking-[2px] text-gold">Encuentra tu par</a>
+            <a href="#/favoritos" onClick={() => setMenu(false)} className="block py-3 text-base font-medium uppercase tracking-[2px]">Favoritos ({favs.length})</a>
           </div>
           <button aria-label="Cerrar menú" className="flex-1 bg-ink/40" onClick={() => setMenu(false)} />
         </div>

@@ -1,7 +1,11 @@
+import { useEffect } from 'react'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
 import TiendaFisica from './components/TiendaFisica'
 import Destacados from './components/Destacados'
+import Quiz from './components/Quiz'
+import QuizBanner from './components/QuizBanner'
+import Envios from './components/Envios'
 import PromoBanner from './components/PromoBanner'
 import BenefitsBar from './components/BenefitsBar'
 import ProductCarousel from './components/ProductCarousel'
@@ -18,18 +22,7 @@ import Santander from './components/Santander'
 import { useStore, useRoute } from './store'
 
 
-function Page({ route }: { route: string }) {
-  const { favs } = useStore()
-  const [, kind, a, b] = route.split('/')
-  if (kind === 'c' && a in categories) return <CategoryPage cat={a as Category} sub={b} />
-  if (kind === 'p') return <ProductDetail id={a} />
-  if (kind === 'buscar') {
-    const q = a.toLowerCase()
-    return <ProductGrid title={`Resultados para “${a}”`} items={products.filter((p) => `${p.nombre} ${p.subcategoria} ${p.categoria}`.toLowerCase().includes(q))} />
-  }
-  if (kind === 'tienda') return <FilteredGrid title="Toda la tienda" items={products} />
-  if (kind === 'estilo' && a in estilos) return <FilteredGrid key={a} title={estilos[a as Estilo].titulo} items={products.filter((p) => p.estilos?.includes(a as Estilo))} />
-  if (kind === 'favoritos') return <ProductGrid title="Tus favoritos" items={products.filter((p) => favs.includes(p.id))} />
+function HomeContent() {
   const byCat = (c: Category) => products.filter((p) => p.categoria === c)
   const zapatos = products.filter((p) => p.categoria !== 'Bolsos' && p.categoria !== 'Correas')
   const nuevos = zapatos.slice(0, 12)
@@ -37,6 +30,7 @@ function Page({ route }: { route: string }) {
   return (
     <>
       <Hero />
+      <QuizBanner />
       <div id="catalogo" className="scroll-mt-20" />
       <Destacados />
       <ProductCarousel kicker="Lo más nuevo" title="Nuevos diseños" items={nuevos} />
@@ -50,8 +44,30 @@ function Page({ route }: { route: string }) {
   )
 }
 
+function Page({ route }: { route: string }) {
+  const { favs } = useStore()
+  const [, kind, a, b] = route.split('/')
+  if (kind === 'ir') return <HomeContent />
+  if (kind === 'c' && a in categories) return <CategoryPage cat={a as Category} sub={b} />
+  if (kind === 'p') return <ProductDetail id={a} />
+  if (kind === 'buscar') {
+    const q = a.toLowerCase()
+    return <ProductGrid title={`Resultados para “${a}”`} items={products.filter((p) => `${p.nombre} ${p.subcategoria} ${p.categoria}`.toLowerCase().includes(q))} />
+  }
+  if (kind === 'quiz') return <Quiz />
+  if (kind === 'envios') return <Envios />
+  if (kind === 'tienda') return <FilteredGrid title="Toda la tienda" items={products} />
+  if (kind === 'estilo' && a in estilos) return <FilteredGrid key={a} title={estilos[a as Estilo].titulo} items={products.filter((p) => p.estilos?.includes(a as Estilo))} />
+  if (kind === 'favoritos') return <ProductGrid title="Tus favoritos" items={products.filter((p) => favs.includes(p.id))} />
+  return <HomeContent />
+}
+
 export default function App() {
   const route = useRoute()
+  useEffect(() => {
+    const m = route.match(/^\/ir\/(.+)$/)
+    if (m) setTimeout(() => document.getElementById(m[1])?.scrollIntoView({ behavior: 'smooth' }), 150)
+  }, [route])
   return (
     <>
       <div className="clouds" aria-hidden>

@@ -2,8 +2,8 @@ import { INSTAGRAM } from '../data/products'
 
 const COLS: [string, [string, string][]][] = [
   ['Tienda', [['Todos los productos', '#/tienda'], ['Tenis', '#/c/Tenis'], ['Sandalias', '#/c/Sandalias'], ['Mocasines', '#/c/Mocasines'], ['Bolsos', '#/c/Bolsos'], ['Correas', '#/c/Correas']]],
-  ['Compañía', [['Nuestra fábrica', '#/'], ['Contacto', 'https://wa.me/573150950719'], ['Instagram', INSTAGRAM]]],
-  ['Ayuda', [['Envíos y pagos', '#/'], ['Preguntas frecuentes', '#/'], ['Pedir por WhatsApp', 'https://wa.me/573150950719']]],
+  ['Compañía', [['Nuestra fábrica', '#/ir/fabrica-santander'], ['Contacto', 'https://wa.me/573150950719'], ['Instagram', INSTAGRAM]]],
+  ['Ayuda', [['Envíos y pagos', '#/envios'], ['Encuentra tu par', '#/quiz'], ['Pedir por WhatsApp', 'https://wa.me/573150950719']]],
 ]
 
 export default function Footer() {
