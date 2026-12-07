@@ -1,6 +1,5 @@
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
-import Fabrica from './components/Fabrica'
 import TiendaFisica from './components/TiendaFisica'
 import Destacados from './components/Destacados'
 import PromoBanner from './components/PromoBanner'
@@ -15,8 +14,6 @@ import ProductGrid from './components/ProductGrid'
 import FilteredGrid from './components/FilteredGrid'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import { categories, estilos, products, type Category, type Estilo } from './data/products'
-import Clientas from './components/Clientas'
-import Lookbook from './components/Lookbook'
 import Santander from './components/Santander'
 import { useStore, useRoute } from './store'
 
@@ -40,15 +37,13 @@ function Page({ route }: { route: string }) {
   return (
     <>
       <Hero />
-      <Fabrica />
-      <TiendaFisica />
+      <div id="catalogo" className="scroll-mt-20" />
       <Destacados />
       <ProductCarousel kicker="Lo más nuevo" title="Nuevos diseños" items={nuevos} />
-      <PromoBanner />
       <ProductCarousel kicker="Las favoritas" title="Más vendidos" items={popular} outline />
       <ProductCarousel kicker="Complementa tu look" title="Bolsos y accesorios" items={[...byCat('Bolsos'), ...byCat('Correas')].slice(0, 10)} outline to="#/c/Bolsos" />
-      <Lookbook />
-      <Clientas />
+      <PromoBanner />
+      <TiendaFisica />
       <Santander />
       <BenefitsBar />
     </>

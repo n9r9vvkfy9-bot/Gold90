@@ -23,7 +23,7 @@ export default function TiendaFisica() {
             <a href={wa} target="_blank" rel="noreferrer" className="btn">Cómo llegar por WhatsApp</a>
             <a href="#/tienda" className="btn btn-o">Ver la tienda online</a>
           </div>
-          <p className="mt-8 font-script text-3xl text-gold">¿Prefieres comprar desde casa? Mira lo nuevo ↓</p>
+          <p className="mt-8 font-script text-3xl text-gold">¿Prefieres comprar desde casa? Mira la tienda online</p>
         </Reveal>
         <Reveal className="order-1 lg:order-2">
           <div className="aspect-[1290/1068] w-full overflow-hidden rounded-[5px] bg-[#f1eeee] shadow-md">
