@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { Clock, MapPin } from 'lucide-react'
 import { WHATSAPP } from '../data/products'
 import Reveal from './Reveal'
 
@@ -18,7 +18,15 @@ export default function TiendaFisica() {
           <p className="mt-6 max-w-lg text-lg font-light leading-8">
             Ven a conocer nuestros modelos en persona, pruébatelos y siente la calidad del cuero antes de elegir tu par.
           </p>
-          <p className="mt-5 flex items-start gap-2 font-medium"><MapPin className="mt-0.5 shrink-0 text-gold" size={20} />Dirección y horario: EDITAR</p>
+          <div className="mt-6 max-w-sm border border-ink/15 p-5">
+            <p className="label flex items-center gap-2"><Clock className="text-gold" size={18} />Nuestros horarios</p>
+            <dl className="mt-4 space-y-2 text-sm">
+              <div className="flex justify-between gap-4"><dt className="font-medium">Lunes a viernes</dt><dd className="font-light">10:00 am – 7:00 pm</dd></div>
+              <div className="flex justify-between gap-4"><dt className="font-medium">Sábado</dt><dd className="font-light">10:00 am – 7:00 pm</dd></div>
+              <div className="flex justify-between gap-4"><dt className="font-medium">Domingo</dt><dd className="font-light">Cerrado</dd></div>
+            </dl>
+          </div>
+          <p className="mt-4 flex items-start gap-2 text-sm font-light"><MapPin className="mt-0.5 shrink-0 text-gold" size={18} />Escríbenos por WhatsApp y te enviamos la ubicación.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={wa} target="_blank" rel="noreferrer" className="btn">Cómo llegar por WhatsApp</a>
             <a href="#/tienda" className="btn btn-o">Ver la tienda online</a>
