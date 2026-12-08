@@ -26,7 +26,7 @@ export default function TiendaFisica() {
               <div className="flex justify-between gap-4"><dt className="font-medium">Domingo</dt><dd className="font-light">Cerrado</dd></div>
             </dl>
           </div>
-          <p className="mt-4 flex items-start gap-2 text-sm font-light"><MapPin className="mt-0.5 shrink-0 text-gold" size={18} />Escríbenos por WhatsApp y te enviamos la ubicación.</p>
+          <address className="mt-4 flex items-start gap-2 text-sm not-italic"><MapPin className="mt-0.5 shrink-0 text-gold" size={18} /><span><strong className="font-medium">Local 301-13</strong><br /><span className="font-light">Centro Comercial Cuarta Etapa, Cabecera</span></span></address>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={wa} target="_blank" rel="noreferrer" className="btn">Cómo llegar por WhatsApp</a>
             <a href="#/tienda" className="btn btn-o">Ver la tienda online</a>
