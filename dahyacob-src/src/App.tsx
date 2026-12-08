@@ -54,6 +54,19 @@ function Page({ route }: { route: string }) {
     const q = a.toLowerCase()
     return <ProductGrid title={`Resultados para “${a}”`} items={products.filter((p) => `${p.nombre} ${p.subcategoria} ${p.categoria}`.toLowerCase().includes(q))} />
   }
+  if (kind === 'sin-precio') {
+    const sin = products.filter((p) => p.precio === 0)
+    return (
+      <div>
+        <div className="bg-ink px-5 py-8 text-center text-white">
+          <p className="label">Página interna (no está en el menú)</p>
+          <h1 className="mt-2 font-serif text-3xl font-bold uppercase">Modelos sin precio: {sin.length}</h1>
+          <p className="mt-2 text-sm font-light text-white/80">Cuando tengas el precio de cada uno, pásalo y se activa el carrito.</p>
+        </div>
+        <ProductGrid items={sin} />
+      </div>
+    )
+  }
   if (kind === 'quiz') return <Quiz />
   if (kind === 'envios') return <Envios />
   if (kind === 'tienda') return <FilteredGrid title="Toda la tienda" items={products} />
