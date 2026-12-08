@@ -29,7 +29,7 @@ export default function ProductDetail({ id }: { id: string }) {
 
   const needSize = p.tallas.length > 0
   const tryAdd = () => (needSize && !talla ? setWarn(true) : (add(p, talla, qty), setWarn(false)))
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Dahyacob! Quiero pedir: ${p.nombre}${talla ? `, talla ${talla}` : ''} ${p.precio > 0 ? `(${money(p.precio)})` : '. ¿Cuál es el precio?'}`)}`
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Dahyacob! Quiero pedir: ${p.nombre}${talla ? `, talla ${talla}` : ''} ${p.precio > 0 ? `(${money(p.precio)})` : '. ¿Está disponible?'}`)}`
   const related = products.filter((x) => x.categoria === p.categoria && x.id !== p.id).slice(0, 4)
   // Completa tu look: accesorios para un zapato (o zapatos para un accesorio), priorizando los que combinan en color
   const esAccesorio = p.categoria === 'Bolsos' || p.categoria === 'Correas'
@@ -67,7 +67,7 @@ export default function ProductDetail({ id }: { id: string }) {
         <div>
           <p className="label text-gold">{p.subcategoria}</p>
           <h1 className="mt-1 font-serif text-4xl font-semibold uppercase">{p.nombre}</h1>
-          <p className="mt-3"><span className="price text-lg">{money(p.precio)}</span></p>
+          {p.precio > 0 && <p className="mt-3"><span className="price text-lg">{money(p.precio)}</span></p>}
 
           {needSize && (
             <fieldset className="mt-6">
@@ -89,7 +89,7 @@ export default function ProductDetail({ id }: { id: string }) {
             </div>
           </div>}
           {p.precio > 0 && <button disabled={p.agotado} onClick={tryAdd} className="btn mt-4 w-full py-4 text-sm disabled:opacity-40">Agregar al carrito</button>}
-          <a href={wa} target="_blank" rel="noreferrer" className={p.precio > 0 ? 'btn btn-o mt-3 block w-full py-4 text-center text-sm' : 'btn mt-4 block w-full py-4 text-center text-sm'}>{p.precio > 0 ? 'Pedir por WhatsApp' : 'Consultar precio por WhatsApp'}</a>
+          <a href={wa} target="_blank" rel="noreferrer" className={p.precio > 0 ? 'btn btn-o mt-3 block w-full py-4 text-center text-sm' : 'btn mt-4 block w-full py-4 text-center text-sm'}>{p.precio > 0 ? 'Pedir por WhatsApp' : 'Preguntar por WhatsApp'}</a>
 
           <div className="mt-8 divide-y divide-rose/60 border-y border-rose/60">
             {[

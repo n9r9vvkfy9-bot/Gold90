@@ -41,7 +41,7 @@ export default function ProductCard({ p, compact = false }: { p: Product; compac
       </div>
       <div className="flex flex-1 flex-col items-start gap-2 px-0 pb-2 pt-4 text-left">
         <h3 className="min-h-8 text-sm font-light uppercase leading-4 tracking-[1px]">{p.nombre}</h3>
-        <span className="price">{money(p.precio)}</span>
+        {p.precio > 0 && <span className="price">{money(p.precio)}</span>}
         {!compact && <button
           disabled={p.agotado}
           onClick={() => (p.precio === 0 || p.tallas.length ? (location.hash = `/p/${p.id}`) : add(p))}

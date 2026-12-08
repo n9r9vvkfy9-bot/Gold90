@@ -1201,6 +1201,6 @@ export const categories: Record<Category, string[]> = {
 }
 
 export const cop = (n: number) => '$' + n.toLocaleString('es-CO')
-export const money = (n: number) => (n > 0 ? cop(n) : 'Consultar precio')
+export const money = (n: number) => (n > 0 ? cop(n) : '')
 export const WHATSAPP = '573150950719'
 export const INSTAGRAM = 'https://www.instagram.com/calzadocuerodahyacob_'
