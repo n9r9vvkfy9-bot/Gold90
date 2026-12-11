@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruleta de $20,000</title>
+<title>Ruleta GTA VI</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--gold1:#fff3b0;--gold2:#f5c542;--gold3:#b8860b;--gold4:#6b4a06}
@@ -48,7 +48,7 @@
 </head>
 <body>
 <div class="brand">Gold 90 · Sorteo exclusivo</div>
-<h1>Gran ruleta <span class="prize">$20,000 USD</span></h1>
+<h1>Gran ruleta <span class="prize">GTA VI</span></h1>
 <div class="line"></div>
 
 <div class="card" id="setup">
@@ -56,92 +56,98 @@
   <textarea id="names" placeholder="Juan&#10;María&#10;Carlos&#10;..."></textarea>
   <label for="winner">Ganador final (solo tú lo ves ahora)</label>
   <select id="winner"></select>
-  <p class="hint">Se hacen 4 giros: los 3 primeros caen en personas al azar (nunca el ganador, sin repetir) y el 4.º siempre cae en el ganador. Cuando empieces, esta pantalla desaparece.</p>
+  <p class="hint">Salen 4 finalistas: el ganador siempre es uno de ellos (en un puesto al azar) y los otros 3 son al azar. Cada finalista sale de la ruleta al caer. En la final entre los 4, la ruleta siempre cae en el ganador. Al empezar, esta pantalla desaparece.</p>
   <button id="start" disabled>Empezar</button>
 </div>
 
 <div id="game">
   <div id="round"></div>
-  <div class="stage"><div class="pointer"><svg viewBox="0 0 44 64"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".5" stop-color="#fff3b0"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M22 62 L3 18 A20 20 0 1 1 41 18 Z" fill="url(#pg)" stroke="#6b4a06" stroke-width="2"/><circle cx="22" cy="18" r="7" fill="#120c04" stroke="#6b4a06" stroke-width="2"/></svg></div><canvas id="wheel" width="1200" height="1200"></canvas></div>
+  <div class="stage"><div class="pointer"><svg viewBox="0 0 44 64"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".5" stop-color="#fff3b0"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M22 62 L3 18 A20 20 0 1 1 41 18 Z" fill="url(#pg)" stroke="#6b4a06" stroke-width="2"/><circle cx="22" cy="18" r="7" fill="#120c04" stroke="#6b4a06" stroke-width="2"/></svg></div><canvas id="wheel" width="1000" height="1000"></canvas></div>
   <button id="spin">Girar</button>
   <ul id="results"></ul>
 </div>
 
-<div id="overlay"><div class="small">✦ Felicitaciones ✦</div><div class="name" id="wname"></div><div class="small">Se lleva</div><div class="big">$20,000 USD</div></div>
+<div id="overlay"><div class="small">✦ Felicitaciones ✦</div><div class="name" id="wname"></div><div class="small">Se lleva el</div><div class="big">GTA VI</div></div>
 <canvas id="confetti"></canvas>
 
 <script>
 const $ = id => document.getElementById(id);
-const COLORS = ['#fff3b0','#f5c542','#b8860b','#ffffff','#e0b84a'];
-let names = [], winner = '', rot = 0, spinning = false, round = 0, picked = [];
+const PAL = [['#1a1a1a','#000'],['#7a0f1e','#3d0610'],['#0f5c45','#05281e'],['#1b2a5e','#0a1230']];
+const CONF = ['#fff3b0','#f5c542','#b8860b','#ffffff','#e0b84a'];
+const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let allNames = [], names = [], colorOf = {}, winner = '', rot = 0, spinning = false;
+let phase = 'semis', round = 0, finalists = [], winnerSlot = 0;
 
 // ---------- Configuración ----------
 function refresh(){
-  const list = $('names').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  names = [...new Set(list)];
+  allNames = [...new Set($('names').value.split('\n').map(s=>s.trim()).filter(Boolean))];
   const prev = $('winner').value;
-  $('winner').innerHTML = names.map(n=>`<option>${n.replace(/</g,'&lt;')}</option>`).join('');
-  if(names.includes(prev)) $('winner').value = prev;
-  $('start').disabled = names.length < 5; // 3 random + ganador + al menos uno más
+  $('winner').innerHTML = allNames.map(n=>`<option>${esc(n)}</option>`).join('');
+  if(allNames.includes(prev)) $('winner').value = prev;
+  $('start').disabled = allNames.length < 5;
 }
 $('names').addEventListener('input', refresh);
 $('start').onclick = () => {
   winner = $('winner').value;
-  $('setup').style.display = 'none';
-  $('game').style.display = 'flex';
-  $('names').value = ''; // borra rastro del ganador en pantalla
-  drawWheel(); updateRound();
+  allNames.forEach((n,i)=> colorOf[n] = i % PAL.length);
+  names = [...allNames];
+  winnerSlot = Math.floor(Math.random()*4);   // en cuál de los 4 puestos sale el ganador
+  $('setup').style.display = 'none'; $('game').style.display = 'flex';
+  $('names').value = '';
+  buildWheel(); updateRound();
 };
 
-// ---------- Dibujo ----------
-const cv = $('wheel'), ctx = cv.getContext('2d'), R = cv.width/2;
-function drawWheel(){
-  const n = names.length, seg = 2*Math.PI/n, now = performance.now();
-  ctx.clearRect(0,0,cv.width,cv.height);
-  ctx.save(); ctx.translate(R,R);
-  // aro dorado metálico
-  let g = ctx.createLinearGradient(-R,-R,R,R);
-  g.addColorStop(0,'#fff3b0'); g.addColorStop(.3,'#b8860b'); g.addColorStop(.55,'#f5c542'); g.addColorStop(.8,'#6b4a06'); g.addColorStop(1,'#fff3b0');
-  ctx.beginPath(); ctx.arc(0,0,R-2,0,7); ctx.fillStyle=g; ctx.fill();
-  ctx.beginPath(); ctx.arc(0,0,R-62,0,7); ctx.fillStyle='#120c04'; ctx.fill();
-  // luces del aro
-  const bulbs = 36;
+// ---------- Dibujo (con caché: la ruleta se pinta una vez y luego solo se rota) ----------
+const cv = $('wheel'), ctx = cv.getContext('2d'), R = cv.width/2, K = R/600;
+const mk = () => { const c = document.createElement('canvas'); c.width = c.height = cv.width; return c; };
+const baseC = mk(), ringC = mk(), hubC = mk();
+function goldGrad(c){ const g = c.createLinearGradient(-R,-R,R,R);
+  g.addColorStop(0,'#fff3b0'); g.addColorStop(.3,'#b8860b'); g.addColorStop(.55,'#f5c542'); g.addColorStop(.8,'#6b4a06'); g.addColorStop(1,'#fff3b0'); return g; }
+(function buildStatic(){
+  let c = ringC.getContext('2d'); c.translate(R,R);
+  c.beginPath(); c.arc(0,0,R-2,0,7); c.fillStyle = goldGrad(c); c.fill();
+  c.beginPath(); c.arc(0,0,R-62*K,0,7); c.fillStyle = '#120c04'; c.fill();
+  c = hubC.getContext('2d'); c.translate(R,R);
+  const cg = c.createRadialGradient(-15*K,-15*K,5,0,0,75*K);
+  cg.addColorStop(0,'#fff3b0'); cg.addColorStop(.5,'#f5c542'); cg.addColorStop(1,'#6b4a06');
+  c.beginPath(); c.arc(0,0,72*K,0,7); c.fillStyle = cg; c.shadowColor = '#000'; c.shadowBlur = 24; c.fill(); c.shadowBlur = 0;
+  c.lineWidth = 5; c.strokeStyle = '#fff3b0'; c.stroke();
+  c.beginPath(); c.arc(0,0,52*K,0,7); c.fillStyle = '#120c04'; c.fill();
+  c.fillStyle = cg; c.font = `700 ${56*K}px Georgia,serif`; c.textAlign = 'center'; c.fillText('$',0,20*K);
+})();
+function buildWheel(){
+  const c = baseC.getContext('2d'), n = names.length, seg = 2*Math.PI/n;
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,baseC.width,baseC.height); c.translate(R,R);
+  for(let i=0;i<n;i++){
+    const a0 = i*seg, p = PAL[colorOf[names[i]]];
+    const rg = c.createRadialGradient(0,0,60*K,0,0,R-64*K); rg.addColorStop(0,p[1]); rg.addColorStop(1,p[0]);
+    c.beginPath(); c.moveTo(0,0); c.arc(0,0,R-64*K,a0,a0+seg); c.closePath();
+    c.fillStyle = rg; c.fill(); c.strokeStyle = '#f5c542'; c.lineWidth = 3; c.stroke();
+    c.save(); c.rotate(a0+seg/2); c.textAlign = 'right';
+    const fs = Math.max(20, Math.min(56, 520/Math.max(n,8)*1.6))*K;
+    c.font = `700 ${fs}px Georgia,serif`;
+    let t = names[i]; if(t.length>16) t = t.slice(0,15)+'…';
+    const tg = c.createLinearGradient(R-340*K,0,R-90*K,0); tg.addColorStop(0,'#f5c542'); tg.addColorStop(1,'#fff3b0');
+    c.fillStyle = '#000'; c.fillText(t, R-92*K+2, fs/3+2);
+    c.fillStyle = tg; c.fillText(t, R-92*K, fs/3); c.restore();
+  }
+  draw();
+}
+function draw(){
+  const now = performance.now(), bulbs = 36;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.drawImage(ringC,0,0);
+  ctx.translate(R,R); ctx.rotate(rot); ctx.drawImage(baseC,-R,-R); ctx.rotate(-rot);
   for(let i=0;i<bulbs;i++){
     const a = i*2*Math.PI/bulbs, on = spinning ? ((i + Math.floor(now/90)) % 2 === 0) : ((i + Math.floor(now/500)) % 2 === 0);
-    const x = Math.cos(a)*(R-32), y = Math.sin(a)*(R-32);
-    ctx.beginPath(); ctx.arc(x,y,9,0,7);
-    ctx.fillStyle = on ? '#fffbe0' : '#8a6410';
-    if(on){ ctx.shadowColor='#ffe58a'; ctx.shadowBlur=22; }
-    ctx.fill(); ctx.shadowBlur=0;
+    const x = Math.cos(a)*(R-32*K), y = Math.sin(a)*(R-32*K);
+    if(on){ ctx.beginPath(); ctx.arc(x,y,16*K,0,7); ctx.fillStyle = '#ffe58a44'; ctx.fill(); }
+    ctx.beginPath(); ctx.arc(x,y,9*K,0,7); ctx.fillStyle = on ? '#fffbe0' : '#8a6410'; ctx.fill();
   }
-  // segmentos
-  const PAL = [['#1a1a1a','#000'],['#7a0f1e','#3d0610'],['#0f5c45','#05281e'],['#1b2a5e','#0a1230']];
-  for(let i=0;i<n;i++){
-    const a0 = rot + i*seg, a1 = a0 + seg, p = PAL[i%PAL.length];
-    const rg = ctx.createRadialGradient(0,0,60,0,0,R-64);
-    rg.addColorStop(0,p[1]); rg.addColorStop(1,p[0]);
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R-64,a0,a1); ctx.closePath();
-    ctx.fillStyle = rg; ctx.fill();
-    ctx.strokeStyle='#f5c542'; ctx.lineWidth=3; ctx.stroke();
-    ctx.save(); ctx.rotate(a0+seg/2); ctx.textAlign='right';
-    const fs = Math.max(20, Math.min(56, 520/Math.max(n,8)*1.6));
-    ctx.font = `700 ${fs}px Georgia,serif`; ctx.shadowColor='#000'; ctx.shadowBlur=6;
-    let t = names[i]; if(t.length>16) t = t.slice(0,15)+'…';
-    const tg = ctx.createLinearGradient(R-340,0,R-90,0);
-    tg.addColorStop(0,'#f5c542'); tg.addColorStop(1,'#fff3b0');
-    ctx.fillStyle = tg; ctx.fillText(t, R-92, fs/3); ctx.restore();
-  }
-  // centro
-  const cg = ctx.createRadialGradient(-15,-15,5,0,0,75);
-  cg.addColorStop(0,'#fff3b0'); cg.addColorStop(.5,'#f5c542'); cg.addColorStop(1,'#6b4a06');
-  ctx.beginPath(); ctx.arc(0,0,72,0,7); ctx.fillStyle=cg; ctx.shadowColor='#000'; ctx.shadowBlur=24; ctx.fill(); ctx.shadowBlur=0;
-  ctx.lineWidth=5; ctx.strokeStyle='#fff3b0'; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0,0,52,0,7); ctx.fillStyle='#120c04'; ctx.fill();
-  ctx.fillStyle=cg; ctx.font='700 56px Georgia,serif'; ctx.textAlign='center'; ctx.fillText('$',0,20);
-  ctx.restore();
+  ctx.setTransform(1,0,0,1,0,0); ctx.translate(R,R); ctx.drawImage(hubC,-R,-R);
+  ctx.setTransform(1,0,0,1,0,0);
 }
-// las luces siguen animadas cuando está quieta
-setInterval(()=>{ if(!spinning && names.length) drawWheel(); }, 500);
+setInterval(()=>{ if(!spinning && names.length) draw(); }, 500);
 function indexAtPointer(){
   const seg = 2*Math.PI/names.length;
   let a = (-Math.PI/2 - rot) % (2*Math.PI); if(a<0) a += 2*Math.PI;
@@ -154,60 +160,67 @@ function tick(){
   try{
     actx = actx || new (window.AudioContext||window.webkitAudioContext)();
     const o = actx.createOscillator(), g = actx.createGain();
-    o.type='square'; o.frequency.value=900; g.gain.value=.05;
-    o.connect(g); g.connect(actx.destination);
+    o.type='square'; o.frequency.value=900; g.gain.value=.05; o.connect(g); g.connect(actx.destination);
     o.start(); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+.05); o.stop(actx.currentTime+.06);
   }catch(e){}
 }
 
-// ---------- Lógica del giro ----------
+// ---------- Lógica ----------
 function chooseTarget(){
-  if(round === 3) return names.indexOf(winner);           // 4.º giro: el ganador
-  const pool = names.filter(n => n!==winner && !picked.includes(n)); // 3 primeros: al azar
+  if(phase === 'final') return names.indexOf(winner);              // la final: siempre el ganador
+  if(round === winnerSlot) return names.indexOf(winner);           // el ganador entra como finalista
+  const pool = names.filter(n => n !== winner);                    // los demás finalistas: al azar
   return names.indexOf(pool[Math.floor(Math.random()*pool.length)]);
 }
 function updateRound(){
-  $('round').textContent = round < 4 ? `Giro ${round+1} de 4` + (round===3 ? ' · Definitivo' : '') : '';
-  $('spin').style.display = round < 4 ? '' : 'none';
+  $('round').textContent = phase === 'final' ? 'Gran final · GTA VI' : `Finalista ${round+1} de 4`;
+  $('spin').style.display = (phase === 'done') ? 'none' : '';
 }
-const ease = t => 1 - Math.pow(1-t, 4); // arranca muy rápido y frena lento
+const ease = t => 1 - Math.pow(1-t, 4);
 $('spin').onclick = () => {
-  if(spinning || round>=4) return;
+  if(spinning || phase === 'done') return;
   spinning = true; $('spin').disabled = true;
-  const target = chooseTarget(), seg = 2*Math.PI/names.length;
-  const off = (Math.random()-.5)*.7;
+  const final = phase === 'final';
+  const target = chooseTarget(), seg = 2*Math.PI/names.length, off = (Math.random()-.5)*.7;
   const goal = -Math.PI/2 - (target+.5+off)*seg;
-  let delta = ((goal - rot) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
-  const total = delta + 2*Math.PI*(7 + round);              // más vueltas en cada giro
-  const start = rot, dur = round===3 ? 11000 : 7500, t0 = performance.now();
+  const delta = ((goal - rot) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);
+  const total = delta + 2*Math.PI*(final ? 10 : 7), start = rot, dur = final ? 12000 : 7000, t0 = performance.now();
   let last = indexAtPointer();
   (function frame(now){
     const t = Math.min(1,(now-t0)/dur);
     rot = start + total*ease(t);
-    const idx = indexAtPointer(); if(idx!==last){ tick(); last=idx; }
-    drawWheel();
+    const idx = indexAtPointer(); if(idx!==last){ tick(); last = idx; }
+    draw();
     if(t<1) return requestAnimationFrame(frame);
     finish(names[indexAtPointer()]);
   })(t0);
 };
+function addResult(label, name, win){
+  const li = document.createElement('li'); if(win) li.className = 'win';
+  li.innerHTML = `<span>${label}</span><span>${win?'♛ ':''}${esc(name)}</span>`; $('results').appendChild(li);
+}
 function finish(name){
-  const li = document.createElement('li');
-  const final = round===3;
-  li.className = final ? 'win' : '';
-  li.innerHTML = `<span>Giro ${round+1}</span><span>${final?'♛ ':''}${name.replace(/</g,'&lt;')}</span>`;
-  $('results').appendChild(li);
-  picked.push(name); round++; spinning = false; $('spin').disabled = false; updateRound();
-  if(final){
-    $('wname').textContent = name; $('overlay').style.display='flex'; confetti();
-    $('overlay').onclick = () => $('overlay').style.display='none';
+  spinning = false;
+  if(phase === 'final'){
+    addResult('Campeón', name, true); phase = 'done'; updateRound(); $('spin').disabled = false;
+    $('wname').textContent = name; $('overlay').style.display = 'flex'; confetti();
+    $('overlay').onclick = () => $('overlay').style.display = 'none';
+    return;
   }
+  finalists.push(name); addResult(`Finalista ${round+1}`, name, false); round++;
+  // el finalista sale de la ruleta y pasa a la siguiente ronda
+  setTimeout(() => {
+    names = names.filter(n => n !== name);
+    if(round === 4){ names = [...finalists]; phase = 'final'; }
+    buildWheel(); updateRound(); $('spin').disabled = false;
+  }, 1400);
 }
 
 // ---------- Confeti ----------
 function confetti(){
-  const c = $('confetti'), x = c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
-  const ps = Array.from({length:220},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,vy:2+Math.random()*5,vx:(Math.random()-.5)*3,s:6+Math.random()*8,col:COLORS[Math.floor(Math.random()*COLORS.length)],r:Math.random()*6}));
-  let f=0;(function go(){
+  const c = $('confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const ps = Array.from({length:220},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,vy:2+Math.random()*5,vx:(Math.random()-.5)*3,s:6+Math.random()*8,col:CONF[Math.floor(Math.random()*CONF.length)],r:Math.random()*6}));
+  let f = 0;(function go(){
     x.clearRect(0,0,c.width,c.height);
     ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});
     if(++f<400) requestAnimationFrame(go); else x.clearRect(0,0,c.width,c.height);
