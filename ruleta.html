@@ -18,7 +18,30 @@
   .brand,h1,.line,.card,#game,#overlay{position:relative;z-index:2}
   .brand{letter-spacing:.5em;font-size:.75rem;color:var(--gold2);opacity:.85;text-transform:uppercase;margin-top:6px}
   h1{font-weight:400;text-shadow:0 0 18px #ff5fa2aa;font-size:clamp(1.6rem,5vw,2.8rem);text-align:center;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
-  .prize{display:block;font-weight:900;font-style:italic;font-size:1.7em;letter-spacing:.06em;background:linear-gradient(180deg,#ffe36e,#ff9a3c 40%,#ff3d81 70%,#a020f0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #ff5fa2aa) drop-shadow(0 3px 0 #3a0a5a)}
+  .prize{display:block;font-weight:900;font-style:italic;font-size:1.7em;letter-spacing:.06em;width:max-content;margin:0 auto;background:linear-gradient(90deg,#ffe36e,#ff9a3c,#ff3d81,#a020f0,#00e5ff,#a020f0,#ff3d81,#ff9a3c,#ffe36e);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #ff5fa2aa) drop-shadow(0 3px 0 #3a0a5a);animation:flow 5s linear infinite,swing 4s ease-in-out infinite,neon 1.6s ease-in-out infinite alternate}
+  .titlewrap{perspective:600px}
+  .sub{display:inline-block;background:linear-gradient(90deg,#fff 0%,#fff 35%,#ff5fa2 50%,#fff 65%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 3s linear infinite,breathe 3s ease-in-out infinite}
+  @keyframes flow{to{background-position:300% 0}}
+  @keyframes swing{0%,100%{transform:translateY(0) rotateY(-14deg) rotateZ(-1.5deg) scale(1)}50%{transform:translateY(-10px) rotateY(14deg) rotateZ(1.5deg) scale(1.06)}}
+  @keyframes neon{from{filter:drop-shadow(0 0 8px #ff5fa288) drop-shadow(0 3px 0 #3a0a5a)}to{filter:drop-shadow(0 0 28px #ff5fa2) drop-shadow(0 0 50px #a020f0aa) drop-shadow(0 3px 0 #3a0a5a)}}
+  @keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
+  @keyframes breathe{0%,100%{letter-spacing:.12em}50%{letter-spacing:.2em}}
+  .brand{animation:blink 2.4s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:.45}50%{opacity:1;text-shadow:0 0 12px #00e5ff}}
+  .sun{animation:sunpulse 5s ease-in-out infinite}
+  @keyframes sunpulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.5}50%{transform:translateX(-50%) scale(1.06);opacity:.75}}
+  .floor::before{animation:grid 1.2s linear infinite}
+  @keyframes grid{from{background-position:0 0,0 0}to{background-position:0 0,0 30px}}
+  .palm{transform-origin:50% 100%}
+  .palm.l{animation:swayl 5s ease-in-out infinite}
+  .palm.r{animation:swayr 6s ease-in-out infinite}
+  @keyframes swayl{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  @keyframes swayr{0%,100%{transform:scaleX(-1) rotate(-2.5deg)}50%{transform:scaleX(-1) rotate(2.5deg)}}
+  .stars{position:absolute;inset:0 0 40% 0;background:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(2px 2px at 30% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(2px 2px at 75% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 25%,#fff,transparent),radial-gradient(2px 2px at 65% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 20% 85%,#fff,transparent);animation:twinkle 3s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.25}to{opacity:1}}
+  .car{position:absolute;bottom:3%;left:0;width:90px;animation:drive 9s linear infinite;filter:drop-shadow(0 0 10px #00e5ff)}
+  @keyframes drive{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 120px))}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   .line{width:min(320px,70%);height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:14px auto}
   .card{background:linear-gradient(160deg,#ffffff10,#ffffff04);border:1px solid #ff5fa245;border-radius:18px;padding:24px;width:min(560px,100%);margin-top:16px;backdrop-filter:blur(8px);box-shadow:0 20px 60px #000a,inset 0 1px 0 #ffffff18}
   label{display:block;margin:14px 0 6px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
@@ -54,9 +77,9 @@
 </style>
 </head>
 <body>
-<div class="bg"><div class="sun"></div><div class="floor"></div><div class="palm l"><svg viewBox="0 0 200 320"><path d="M104 320C96 240 98 160 120 70" stroke="#0a0118" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#0a0118"><path d="M120 70C80 40 40 50 5 90C50 60 85 62 120 70Z"/><path d="M120 70C90 20 50 5 10 20C55 25 90 45 120 70Z"/><path d="M120 70C130 20 165 0 200 10C160 25 140 45 120 70Z"/><path d="M120 70C160 50 195 70 198 120C170 85 145 75 120 70Z"/><path d="M120 70C100 100 70 120 45 170C80 130 105 105 120 70Z"/></g></svg></div><div class="palm r"><svg viewBox="0 0 200 320"><path d="M104 320C96 240 98 160 120 70" stroke="#0a0118" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#0a0118"><path d="M120 70C80 40 40 50 5 90C50 60 85 62 120 70Z"/><path d="M120 70C90 20 50 5 10 20C55 25 90 45 120 70Z"/><path d="M120 70C130 20 165 0 200 10C160 25 140 45 120 70Z"/><path d="M120 70C160 50 195 70 198 120C170 85 145 75 120 70Z"/><path d="M120 70C100 100 70 120 45 170C80 130 105 105 120 70Z"/></g></svg></div></div>
+<div class="bg"><div class="stars"></div><div class="sun"></div><div class="floor"></div><svg class="car" viewBox="0 0 120 40"><path d="M4 28L12 16Q18 8 40 8H70Q88 8 98 18L116 24Q120 26 118 30L114 32H8Q4 32 4 28Z" fill="#12041f" stroke="#00e5ff" stroke-width="2"/><circle cx="30" cy="32" r="7" fill="#12041f" stroke="#ff5fa2" stroke-width="2.5"/><circle cx="92" cy="32" r="7" fill="#12041f" stroke="#ff5fa2" stroke-width="2.5"/><path d="M44 12H66L84 20H40Z" fill="#00e5ff66"/></svg><div class="palm l"><svg viewBox="0 0 200 320"><path d="M104 320C96 240 98 160 120 70" stroke="#0a0118" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#0a0118"><path d="M120 70C80 40 40 50 5 90C50 60 85 62 120 70Z"/><path d="M120 70C90 20 50 5 10 20C55 25 90 45 120 70Z"/><path d="M120 70C130 20 165 0 200 10C160 25 140 45 120 70Z"/><path d="M120 70C160 50 195 70 198 120C170 85 145 75 120 70Z"/><path d="M120 70C100 100 70 120 45 170C80 130 105 105 120 70Z"/></g></svg></div><div class="palm r"><svg viewBox="0 0 200 320"><path d="M104 320C96 240 98 160 120 70" stroke="#0a0118" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#0a0118"><path d="M120 70C80 40 40 50 5 90C50 60 85 62 120 70Z"/><path d="M120 70C90 20 50 5 10 20C55 25 90 45 120 70Z"/><path d="M120 70C130 20 165 0 200 10C160 25 140 45 120 70Z"/><path d="M120 70C160 50 195 70 198 120C170 85 145 75 120 70Z"/><path d="M120 70C100 100 70 120 45 170C80 130 105 105 120 70Z"/></g></svg></div></div>
 <div class="brand">Vice City · Sorteo exclusivo</div>
-<h1>Gran ruleta <span class="prize">GTA VI</span></h1>
+<div class="titlewrap"><h1><span class="sub">Gran ruleta</span> <span class="prize">GTA VI</span></h1></div>
 <div class="line"></div>
 
 <div class="card" id="setup">
