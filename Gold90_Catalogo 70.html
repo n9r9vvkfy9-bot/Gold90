@@ -927,7 +927,7 @@
         <button type="button" class="fav-big" id="pdFav" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
         <a class="btn btn-ghost" id="pdWa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </div>
-      <div class="pd-trust"><span>Envío gratis desde 3 camisetas</span><span>Ahorro automático por cantidad</span><span>Pedido directo por WhatsApp</span></div>
+      <div class="pd-trust"><span>Envío gratis desde 3 camisetas</span><span>Ahorro automático desde 3 camisetas</span><span>Pedido directo por WhatsApp</span></div>
       <div class="pd-rev" id="pdRev"></div>
     </div>
   </div>
@@ -1125,7 +1125,7 @@ function descFor(p){
   else if(b) out.push('Firma '+b+': un diseño que se reconoce a simple vista.');
   else if(sp) out.push('Con el patrocinio de '+sp+', un detalle que la hace inconfundible.');
   out.push('Personalízala con tu nombre y número, o súmale parches, en el mismo pedido.');
-  out.push('Desde 2 camisetas ahorras automáticamente, y desde 3 el envío es gratis.');
+  out.push('Desde 3 camisetas el envío es gratis y ahorras automáticamente.');
   return out;
 }
 
@@ -1242,7 +1242,7 @@ window.addEventListener('scroll',function(){
     var n=clean(PRODUCTS[i].name);
     if(!vistos[n]){ vistos[n]=1; items.push(n); }
   }
-  items.push('Envío gratis desde 3 camisetas','Ahorra hasta 20% comprando varias','$129.000 sin dorsal','$139.000 con dorsal','$149.000 con parches','@gold90oficial');
+  items.push('Envío gratis desde 3 camisetas','Ahorra hasta 9% comprando varias','$129.000 sin dorsal','$139.000 con dorsal','$149.000 con parches','@gold90oficial');
   var h='';
   for(var r=0;r<2;r++){
     for(var k=0;k<items.length;k++) h+='<span>'+esc(items[k])+' <b>·</b></span>';
@@ -1592,7 +1592,7 @@ observeReveals();
 
   // ---- reglas de la tienda (al detal) ----
   var FREE_QTY=3;                                   // envío gratis desde 3 camisetas
-  var TIERS=[[2,5],[3,10],[4,15],[5,20]];           // [camisetas, % de ahorro]; el último nivel (20%) es el máximo
+  var TIERS=[[3,3],[4,6],[5,9]];                    // [camisetas, % de ahorro]; el último nivel (9%) es el máximo
   var COMBO={ qty:3, price:null };                  // combo "3 del mismo modelo": precio por camiseta. null = apagado
 
   var $=function(id){ return document.getElementById(id); };
@@ -1705,7 +1705,8 @@ observeReveals();
     if(!c.n) return '';
     var next=null; TIERS.forEach(function(t){ if(!next && t[0]>c.n) next=t; });
     var s;
-    if(next) s='Agrega '+(next[0]-c.n)+' camiseta'+(next[0]-c.n>1?'s':'')+' más y ahorras '+next[1]+'% en tu compra.';
+    if(next && next[0]===FREE_QTY && !c.free) s='Agrega '+(next[0]-c.n)+' camiseta'+(next[0]-c.n>1?'s':'')+' más y desbloqueas envío gratis + '+next[1]+'% de ahorro.';
+    else if(next) s='Agrega '+(next[0]-c.n)+' camiseta'+(next[0]-c.n>1?'s':'')+' más y ahorras '+next[1]+'% en tu compra.';
     else s='¡Tienes el máximo ahorro por cantidad: '+TIERS[TIERS.length-1][1]+'%!';
     if(COMBO.price && c.n){ s+=' Combo: '+COMBO.qty+' del mismo modelo a '+fmt(COMBO.price)+' c/u.'; }
     return s;
