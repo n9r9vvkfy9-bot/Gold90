@@ -808,7 +808,7 @@ var CAT_LABELS = {"seleccion":"Selecciones","actuales":"Clubes","retro":"Retro"}
    Entrega:      DELIVERY={txt:'Llega entre el 5 y el 8 de enero'};
    Descripción:  DESC['ID']=['Punto 1','Punto 2','Punto 3'];
    =========================================================================== */
-var SOLD_OUT = {};
+var SOLD_OUT = {'Real_Madrid_Local_2425':true};
 var REVIEWS = {};
 var DELIVERY = null;
 var DESC = {};
@@ -1564,7 +1564,7 @@ observeReveals();
 
   // ---- reglas de la tienda (al detal) ----
   var FREE_QTY=3;                                   // envío gratis desde 3 camisetas
-  var TIERS=[[3,3],[4,6],[5,9]];                    // [camisetas, % de ahorro]; el último nivel (9%) es el máximo
+  var TIERS=[[3,3],[4,4],[5,6]];                    // [camisetas, % de ahorro]; el último nivel (6%) es el máximo
   var COMBO={ qty:3, price:null };                  // combo "3 del mismo modelo": precio por camiseta. null = apagado
 
   var $=function(id){ return document.getElementById(id); };
