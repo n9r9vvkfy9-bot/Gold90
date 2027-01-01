@@ -625,7 +625,7 @@
 
 /* ---------- tarjetas ---------- */
 .item{ position:relative; }
-.item .shot{ position:relative; cursor:zoom-in; border-radius:14px; box-shadow:inset 0 0 0 1px rgba(23,26,32,.06); }
+.item .shot{ position:relative; cursor:pointer; border-radius:14px; box-shadow:inset 0 0 0 1px rgba(23,26,32,.06); }
 .item h3{ cursor:pointer; transition:color .2s ease; }
 .item h3:hover{ color:var(--gold-d); }
 .item .shot .zoom-hint{ position:absolute; left:50%; bottom:12px; transform:translate(-50%,8px); padding:7px 14px; border-radius:999px;
@@ -665,13 +665,9 @@
 .pd-card .modal-close{ position:absolute; top:12px; right:14px; z-index:5; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.92);
   box-shadow:0 2px 10px rgba(0,0,0,.14); display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--ink); }
 .pd-media{ padding:18px; background:#fff; display:flex; flex-direction:column; justify-content:center; gap:10px; }
-.pd-zoom{ position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:16px; background:#fff; cursor:zoom-in;
-  box-shadow:inset 0 0 0 1px rgba(23,26,32,.08); touch-action:pan-y; }
-.pd-zoom img{ width:100%; height:100%; object-fit:contain; transform-origin:var(--zx,50%) var(--zy,50%); transition:transform .28s cubic-bezier(.2,.7,.3,1); will-change:transform; user-select:none; -webkit-user-drag:none; }
-.pd-zoom.zoomed{ cursor:zoom-out; }
-.pd-zoom.zoomed img{ transform:scale(2.7); transition:transform .22s ease; }
+.pd-zoom{ position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:16px; background:#fff; box-shadow:inset 0 0 0 1px rgba(23,26,32,.08); }
+.pd-zoom img{ width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-drag:none; }
 .pd-zoom .pd-so{ position:absolute; left:12px; top:12px; }
-.pd-hint{ text-align:center; font-size:12px; color:var(--ink-soft); letter-spacing:.02em; }
 .pd-info{ padding:34px 30px 26px; text-align:left; display:flex; flex-direction:column; gap:6px; }
 @media(max-width:780px){ .pd-info{ padding:6px 20px 22px; } }
 .pd-info .eyebrow{ font-size:10.5px; font-weight:600; letter-spacing:.19em; text-transform:uppercase; color:var(--ink-soft); }
@@ -877,7 +873,6 @@
         <span class="so-badge pd-so" id="pdSo" style="display:none">Agotado</span>
         <img id="pdImg" alt="" draggable="false">
       </div>
-      <div class="pd-hint">Pasa el mouse o toca la foto para ver la tela de cerca</div>
     </div>
     <div class="pd-info">
       <div class="eyebrow" id="pdCat"></div>
@@ -1084,7 +1079,7 @@ function yearOf(p){
 function descFor(p){
   if(DESC[p.id]) return DESC[p.id];
   var nm=clean(p.name), sub=clean(p.sub), b=brandOf(sub), sp=sponsorOf(sub,b), y=yearOf(p), out=[];
-  if(p.cat==='retro') out.push('Pieza de colección: la '+nm+(y&&nm.indexOf(y)<0?' ('+y+')':'')+' trae de vuelta el fútbol que muchos todavía recuerdan.');
+  if(p.cat==='retro') out.push('Pieza de colección: '+nm+(y&&!/\d{2}[-\/]\d{2}|(19|20)\d{2}/.test(nm)?' ('+y+')':'')+' trae de vuelta el fútbol que muchos todavía recuerdan.');
   else if(p.cat==='seleccion') out.push('Los colores de tu selección en una camiseta para el estadio, la cancha o el día a día.');
   else out.push('El escudo y los colores de tu equipo en una camiseta lista para estrenar.');
   if(b&&sp) out.push('Firma '+b+' con el patrocinio de '+sp+': un diseño que se reconoce a simple vista.');
@@ -1110,7 +1105,7 @@ function card(p,idx){
   return '<article class="item reveal'+(so?' soldout':'')+'" data-id="'+id+'" style="transition-delay:'+(idx%3*90)+'ms">'+
     '<button type="button" class="fav'+(fv?' on':'')+'" data-fav="'+id+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Quitar de favoritos':'Guardar en favoritos')+'">'+HEART+'</button>'+
     '<div class="shot" data-open="'+id+'">'+(so?'<span class="so-badge">Agotado</span>':'')+
-      '<img src="'+p.img+'" alt="'+esc(n)+'" loading="lazy" decoding="async"><span class="zoom-hint">Ver de cerca</span></div>'+
+      '<img src="'+p.img+'" alt="'+esc(n)+'" loading="lazy" decoding="async"><span class="zoom-hint">Ver detalle</span></div>'+
     '<div class="eyebrow">'+esc(CAT_LABELS[p.cat]||'')+'</div>'+
     '<h3 data-open="'+id+'">'+esc(n)+'</h3>'+
     '<div class="spec">'+esc(clean(p.sub))+'</div>'+
@@ -1495,11 +1490,11 @@ observeReveals();
   };
 
   // ---- ficha del producto ----
-  var modal=$('pdModal'), zoom=$('pdZoom'), img=$('pdImg'), curId=null, lastPtr='mouse';
+  var modal=$('pdModal'), img=$('pdImg'), curId=null;
   function openDetail(id){
     var p=byId[id]; if(!p) return; curId=id;
     var so=!!SOLD_OUT[id], n=clean(p.name);
-    img.src=p.img; img.alt=n; zoom.classList.remove('zoomed'); zoom.style.setProperty('--zx','50%'); zoom.style.setProperty('--zy','50%');
+    img.src=p.img; img.alt=n; 
     $('pdSo').style.display=so?'':'none';
     $('pdCat').textContent=CAT_LABELS[p.cat]||'';
     $('pdName').textContent=n; $('pdSub').textContent=clean(p.sub);
@@ -1528,22 +1523,6 @@ observeReveals();
     var p=byId[id]; if(!p) return;
     window.open(waLink('Hola GOLD90, avísenme cuando vuelva a estar disponible: '+clean(p.name)+'. Gracias 🙌'),'_blank','noopener');
   }
-
-  // zoom: con el mouse sigue el cursor; en el celular se toca para acercar y se arrastra para mover
-  function setO(e){
-    var r=zoom.getBoundingClientRect();
-    zoom.style.setProperty('--zx',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');
-    zoom.style.setProperty('--zy',Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%');
-  }
-  zoom.addEventListener('pointerdown',function(e){ lastPtr=e.pointerType||'mouse'; });
-  zoom.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'){ setO(e); zoom.classList.add('zoomed'); } });
-  zoom.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') zoom.classList.remove('zoomed'); });
-  zoom.addEventListener('pointermove',function(e){ if(zoom.classList.contains('zoomed') && (e.pointerType==='mouse' || e.buttons)) setO(e); });
-  zoom.addEventListener('click',function(e){
-    if(lastPtr==='mouse') return;
-    setO(e); zoom.classList.toggle('zoomed');
-  });
-  zoom.addEventListener('touchmove',function(e){ if(zoom.classList.contains('zoomed')) e.preventDefault(); },{passive:false});
 
   // ---- clics en el catálogo ----
   $('grid').addEventListener('click',function(e){
