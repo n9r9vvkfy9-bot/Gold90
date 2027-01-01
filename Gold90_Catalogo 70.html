@@ -1536,6 +1536,7 @@ observeReveals();
   $('pdAdd').addEventListener('click',function(){
     var id=curId; closeDetail();
     if(this.getAttribute('data-mode')==='notify'){ notify(id); return; }
+    if(typeof window.g90SetFlySrc==='function'){ var cimg=document.querySelector('.item[data-id="'+id+'"] .shot img'); window.g90SetFlySrc(cimg); }
     if(typeof window.g90OpenOpt==='function') window.g90OpenOpt(id);
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.classList.contains('show')) closeDetail(); });
@@ -1729,6 +1730,8 @@ observeReveals();
   scrim.addEventListener('click',closeDrawer);
 
   // ---- el producto vuela hacia el carrito ----
+  var flySrc=null;
+  window.g90SetFlySrc=function(el){ flySrc=el; };
   function pulse(){
     badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
     navBtn.classList.remove('pulse'); void navBtn.offsetWidth; navBtn.classList.add('pulse');
@@ -1821,7 +1824,8 @@ observeReveals();
     if(!merged) cart.push(line);
     ls(SIZEKEY,cur.size); save();
     // el producto sale volando hacia el carrito
-    var im=$('coImg'), from=im.getBoundingClientRect(), srcUrl=im.src;
+    var im=(flySrc && flySrc.isConnected && flySrc.getBoundingClientRect().width>60) ? flySrc : $('coImg');
+    var from=im.getBoundingClientRect(), srcUrl=im.src; flySrc=null;
     closeOpt();
     fly(srcUrl,{left:from.left,top:from.top,width:from.width,height:from.height},function(){
       render(); pulse();
@@ -1833,6 +1837,7 @@ observeReveals();
   // botón "Agregar al carrito" de cada tarjeta
   document.getElementById('grid').addEventListener('click',function(e){
     var b=e.target.closest('[data-add]'); if(!b) return;
+    var it=b.closest('.item'); flySrc=it?it.querySelector('.shot img'):null;
     openOpt(b.getAttribute('data-add'));
   });
 
