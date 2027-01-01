@@ -348,6 +348,26 @@
     padding:14px 34px; font:600 12px 'Inter',sans-serif; letter-spacing:.24em; text-transform:uppercase; opacity:0; transform:translateY(10px); transition:opacity .9s ease, transform .9s ease, background .2s ease; }
   #gold90-intro.w3 .g90-cta{ opacity:1; transform:none; }
   #gold90-intro .g90-cta:hover{ background:var(--gold-l,#F4D97A); color:#171A20; }
+  /* gol */
+  #gold90-intro .g90-net{ position:absolute; z-index:2; left:50%; top:50%; width:min(94vw,980px); height:min(62vh,560px); transform:translate(-50%,-52%); opacity:0; pointer-events:none; transition:opacity .7s ease; }
+  #gold90-intro.w4 .g90-net{ opacity:1; }
+  #gold90-intro .g90-mesh{ position:absolute; inset:14px 10px 0; background:
+      repeating-linear-gradient(45deg,transparent 0 17px,rgba(244,217,122,.26) 17px 18px),repeating-linear-gradient(-45deg,transparent 0 17px,rgba(244,217,122,.26) 17px 18px);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 30%,transparent 78%); mask-image:radial-gradient(ellipse at 50% 55%,#000 30%,transparent 78%); transform-origin:76% 38%; }
+  #gold90-intro .g90-post{ position:absolute; top:0; bottom:-6%; width:7px; border-radius:4px; background:linear-gradient(90deg,#fffbe8,#D4AF37 55%,#9A7A1C); box-shadow:0 0 22px rgba(244,217,122,.55); }
+  #gold90-intro .g90-post.l{ left:0; } #gold90-intro .g90-post.r{ right:0; }
+  #gold90-intro .g90-bar{ position:absolute; left:0; right:0; top:0; height:7px; border-radius:4px; background:linear-gradient(180deg,#fffbe8,#D4AF37 60%,#9A7A1C); box-shadow:0 0 22px rgba(244,217,122,.55); }
+  #gold90-intro.w6 .g90-mesh{ animation:g90mesh 1.3s cubic-bezier(.2,.8,.3,1) both; }
+  @keyframes g90mesh{ 0%{ transform:scale(1); filter:brightness(1); } 14%{ transform:scale(1.07,1.1) skew(-2deg); filter:brightness(2.6); } 40%{ transform:scale(.985,.975) skew(1deg); } 70%{ transform:scale(1.012) ; filter:brightness(1.3);} 100%{ transform:scale(1); filter:brightness(1); } }
+  #gold90-intro .g90-ball{ position:absolute; z-index:4; left:50%; top:50%; width:min(22vmin,150px); height:min(22vmin,150px); margin:-11vmin 0 0 -11vmin; opacity:0; pointer-events:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+  #gold90-intro.w5 .g90-ball{ animation:g90ball .58s cubic-bezier(.35,.0,.55,1) both, g90ballout .5s ease .95s forwards; }
+  @keyframes g90ball{ 0%{ opacity:1; transform:translate(-34vw,58vh) scale(2.3) rotate(0); } 55%{ opacity:1; transform:translate(-6vw,6vh) scale(1.05) rotate(420deg); } 100%{ opacity:1; transform:translate(27vw,-23vh) scale(.5) rotate(760deg); } }
+  @keyframes g90ballout{ from{ opacity:1; transform:translate(27vw,-23vh) scale(.5) rotate(760deg); } to{ opacity:0; transform:translate(27vw,-12vh) scale(.42) rotate(820deg); } }
+  #gold90-intro .g90-flash{ position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0; background:radial-gradient(circle at 70% 40%,rgba(255,250,225,.9),rgba(244,217,122,.35) 30%,transparent 65%); }
+  #gold90-intro.w6 .g90-flash{ animation:g90flash .9s ease-out both; }
+  @keyframes g90flash{ 0%{ opacity:.95; } 100%{ opacity:0; } }
+  #gold90-intro.w6 .g90-wm{ animation:g90pop .9s ease-out; }
+  @keyframes g90pop{ 0%{ transform:scale(1); } 15%{ transform:scale(1.035); } 100%{ transform:scale(1); } }
   @media(prefers-reduced-motion:reduce){ #gold90-intro .g90-logo{ animation:none; } }
   @media(max-width:700px){ #gold90-intro .g90-skip{ top:auto; right:auto; left:50%; transform:translateX(-50%); bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px)); } }
 </style>
@@ -530,6 +550,9 @@
     <button class="g90-enter" id="g90Enter" type="button" disabled>Cargando…</button>
     <div class="g90-hint">Mejor con sonido 🔊</div>
   </div>
+  <div class="g90-net" id="g90Net" aria-hidden="true"><i class="g90-post l"></i><i class="g90-post r"></i><i class="g90-bar"></i><div class="g90-mesh"></div></div>
+  <div class="g90-flash" aria-hidden="true"></div>
+  <svg class="g90-ball" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g90bg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e9e9ee"/><stop offset="1" stop-color="#a9adb8"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#g90bg)" stroke="#2a2d36" stroke-width="1.5"/><polygon points="50,33 66,45 60,64 40,64 34,45" fill="#15171d"/><g fill="#15171d"><polygon points="50,33 46,14 54,14"/><polygon points="66,45 84,38 86,47"/><polygon points="60,64 72,80 64,86"/><polygon points="40,64 28,80 36,86"/><polygon points="34,45 16,38 14,47"/></g><g stroke="#2a2d36" stroke-width="1.2" fill="none"><path d="M50,33 L50,14 M66,45 L84,38 M60,64 L72,80 M40,64 L28,80 M34,45 L16,38"/></g></svg>
   <div class="g90-word" id="g90Word">
     <div class="g90-wm">GOLD90</div>
     <div class="g90-sub">Viste la pasión. <b>Vive el fútbol.</b></div>
@@ -992,12 +1015,12 @@ observeReveals();
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,DPR=1,state='gate',T0=0,raf=0,finished=false,seeking=false,idleT=0,muted=false;
   var ac=null,master=null,audioOn=false;
-  var glCv=document.getElementById('g90Gl'), enterBtn=document.getElementById('g90Enter'), gl=null, useGL=false, G3D='intro3d.js?v=1', glDpr=1;
+  var glCv=document.getElementById('g90Gl'), enterBtn=document.getElementById('g90Enter'), gl=null, useGL=false, G3D='intro3d.js?v=2', glDpr=1;
   var adapt=!/[?&]noadapt=1/.test(location.search), dtSum=0, dtN=0, lastNow=0, fc=0;
   document.body.style.overflow='hidden';
 
   // línea de tiempo (segundos desde que se toca "Entrar")
-  var T_FLASH=2.75, T_TILT0=4.5, T_TILT1=6.2, T_BLACK0=5.9, T_BLACK1=6.5, T_WORD=6.6, T_SUB=7.7, T_CTA=8.5, T_END=10.6;
+  var T_FLASH=2.75, T_TILT0=4.5, T_TILT1=6.2, T_BLACK0=5.9, T_BLACK1=6.5, T_WORD=6.6, T_SUB=7.7, T_NET=8.1, T_BALL=8.7, T_GOAL=9.28, T_CTA=9.8, T_END=12.4;
 
   function clamp(x,a,b){ return x<a?a:(x>b?b:x); }
   function c01(x){ return clamp(x,0,1); }
@@ -1205,7 +1228,7 @@ observeReveals();
   }
   function dom(t){
     var c=root.classList;
-    c.toggle('w1',t>=T_WORD); c.toggle('w2',t>=T_SUB); c.toggle('w3',t>=T_CTA);
+    c.toggle('w1',t>=T_WORD); c.toggle('w2',t>=T_SUB); c.toggle('w3',t>=T_CTA); c.toggle('w4',t>=T_NET); c.toggle('w5',t>=T_BALL); c.toggle('w6',t>=T_GOAL);
   }
 
   // ---------- sonido (se genera al momento, no pesa nada) ----------
@@ -1220,7 +1243,7 @@ observeReveals();
       var ns=ac.createBufferSource(); ns.buffer=nb; ns.loop=true;
       var bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=900; bp.Q.value=.5;
       var lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200;
-      var cg=ac.createGain(), K=[[0,.05],[2.0,.09],[2.7,.55],[3.6,.5],[5.6,.42],[6.6,.2],[9.8,.14],[10.6,0]];
+      var cg=ac.createGain(), K=[[0,.05],[2.0,.09],[2.7,.55],[3.6,.5],[5.6,.42],[6.6,.2],[8.6,.14],[9.2,.16],[9.5,.7],[11,.32],[12.4,0]];
       cg.gain.setValueAtTime(kf(K,off),now); for(i=0;i<K.length;i++) if(K[i][0]>off) cg.gain.linearRampToValueAtTime(K[i][1],at(K[i][0]));
       ns.connect(bp); bp.connect(lp); lp.connect(cg); cg.connect(master); ns.start();
       // pasos en el túnel
@@ -1233,6 +1256,17 @@ observeReveals();
       // golpe grave al aparecer la marca
       if(off<T_WORD+.3){ var bo=ac.createOscillator(), bg=ac.createGain(); bo.type='sine'; bo.frequency.setValueAtTime(110,at(T_WORD)); bo.frequency.exponentialRampToValueAtTime(38,at(T_WORD)+.6);
         bg.gain.setValueAtTime(.0001,at(T_WORD)); bg.gain.exponentialRampToValueAtTime(.9,at(T_WORD)+.02); bg.gain.exponentialRampToValueAtTime(.0001,at(T_WORD)+1.2); bo.connect(bg); bg.connect(master); bo.start(at(T_WORD)); bo.stop(at(T_WORD)+1.3); }
+      // balón pateado + golpe en la red + rugido del gol
+      if(off<T_GOAL+.3){
+        var kb=ac.createBufferSource(); kb.buffer=nb; var kfl=ac.createBiquadFilter(); kfl.type='bandpass'; kfl.Q.value=.9; var kg=ac.createGain();
+        kfl.frequency.setValueAtTime(400,at(T_BALL)); kfl.frequency.exponentialRampToValueAtTime(2600,at(T_GOAL)); kg.gain.setValueAtTime(.0001,at(T_BALL)); kg.gain.linearRampToValueAtTime(.45,at(T_GOAL-.05)); kg.gain.linearRampToValueAtTime(.0001,at(T_GOAL+.05));
+        kb.connect(kfl); kfl.connect(kg); kg.connect(master); kb.start(at(Math.max(T_BALL,off))); kb.stop(at(T_GOAL+.1));
+        var nt=ac.createBufferSource(); nt.buffer=nb; var nf=ac.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=1400; var ng=ac.createGain();
+        ng.gain.setValueAtTime(.0001,at(T_GOAL)); ng.gain.exponentialRampToValueAtTime(1.1,at(T_GOAL)+.02); ng.gain.exponentialRampToValueAtTime(.0001,at(T_GOAL)+.5);
+        nt.connect(nf); nf.connect(ng); ng.connect(master); nt.start(at(T_GOAL)); nt.stop(at(T_GOAL)+.6);
+        var gb=ac.createOscillator(), ggn=ac.createGain(); gb.type='sine'; gb.frequency.setValueAtTime(90,at(T_GOAL)); gb.frequency.exponentialRampToValueAtTime(36,at(T_GOAL)+.5);
+        ggn.gain.setValueAtTime(.0001,at(T_GOAL)); ggn.gain.exponentialRampToValueAtTime(.8,at(T_GOAL)+.02); ggn.gain.exponentialRampToValueAtTime(.0001,at(T_GOAL)+.9); gb.connect(ggn); ggn.connect(master); gb.start(at(T_GOAL)); gb.stop(at(T_GOAL)+1);
+      }
       audioOn=true;
     }catch(e){ audioOn=false; }
   }
